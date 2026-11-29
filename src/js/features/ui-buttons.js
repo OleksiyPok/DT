@@ -77,6 +77,11 @@ export function createUiButtons(ctx) {
     });
   }
 
+  // The "clear" button under the translations is not needed when the microphone clears the text itself
+  function updateClearBottomVisibility() {
+    E.clearBottom?.classList.toggle("is-invisible", !!E.clearOnMic?.checked);
+  }
+
   function applyBottomButtons() {
     E.bottomActions?.classList.toggle("is-hidden", !bottomButtonsOn());
     updateMainSnap();
@@ -97,10 +102,11 @@ export function createUiButtons(ctx) {
     });
 
     applyBottomButtons();
+    updateClearBottomVisibility();
 
     // Stop recording only if no microphone button is left on the screen
     if (!visibility.source.mic && !bottomButtonsOn()) bus.emit(EventTypes.MIC_ABORT);
   }
 
-  return { renderOptions, updateTexts, syncEditor, applyVisibility, applyBottomButtons };
+  return { renderOptions, updateTexts, syncEditor, applyVisibility, applyBottomButtons, updateClearBottomVisibility };
 }

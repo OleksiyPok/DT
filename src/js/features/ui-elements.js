@@ -50,6 +50,7 @@ export const SELECTORS = {
   bottomActions: "#bottomActions",
   clearBottom: "#clearBottom",
   micBottom: "#micBottom",
+  translateBottom: "#translateBottom",
 
   // Settings window
   labelPresets: "#labelPresets",

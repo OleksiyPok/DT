@@ -197,3 +197,7 @@ input[type="checkbox"]:focus-visible {
 .is-hidden {
   display: none !important;
 }
+/* Not shown, but keeps its place in the layout */
+.is-invisible {
+  visibility: hidden;
+}

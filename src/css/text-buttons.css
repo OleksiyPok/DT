@@ -43,7 +43,9 @@
   color: var(--danger);
 }
 
-/* ---------- Buttons under the translations (copies of "clear" and "microphone") ----------
+/* ---------- Buttons under the translations ("clear", "microphone", "translate") ----------
+   The places are fixed: a button that is not needed becomes invisible (.is-invisible),
+   so the microphone stays in the middle.
    Mobile: 2x the size of the buttons in the text blocks; 576px and wider: 1.5x.
    The gap between the buttons is one mobile button and never changes. */
 .bottom-actions {

@@ -18,6 +18,7 @@ export function createTranslate({ bus, ui }) {
 
   function setLoadingState(isLoading) {
     E.manualTranslateBtn.disabled = isLoading;
+    E.translateBottom.disabled = isLoading;
     E.manualTranslateBtn.textContent = isLoading ? "..." : ui.getTexts().translateBtnLabel;
   }
 

@@ -171,7 +171,10 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       }
     });
 
-    E.clearOnMic.addEventListener("change", saveFromUI);
+    E.clearOnMic.addEventListener("change", () => {
+      buttons.updateClearBottomVisibility();
+      saveFromUI();
+    });
 
     E.bottomButtons.addEventListener("change", () => {
       buttons.applyBottomButtons();
@@ -217,7 +220,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       saveFromUI();
     });
 
-    E.manualTranslateBtn.addEventListener("click", () => bus.emit(EventTypes.TRANSLATE_RUN));
+    [E.manualTranslateBtn, E.translateBottom].forEach((button) => button.addEventListener("click", () => bus.emit(EventTypes.TRANSLATE_RUN)));
   }
 
   function bindTextButtons() {

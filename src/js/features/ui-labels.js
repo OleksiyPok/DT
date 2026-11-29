@@ -10,9 +10,11 @@ export function createUiLabels(ctx) {
     alert(getTexts()[key] + detail);
   }
 
-  // The "Translate" button is needed only when auto-translate is off
+  // The "Translate" buttons are needed only when auto-translate is off
   function updateTranslateButtonVisibility() {
-    if (E.manualTranslateBtn) E.manualTranslateBtn.style.display = E.autoTranslate?.checked ? "none" : "";
+    const auto = !!E.autoTranslate?.checked;
+    if (E.manualTranslateBtn) E.manualTranslateBtn.style.display = auto ? "none" : "";
+    E.translateBottom?.classList.toggle("is-invisible", auto);
   }
 
   function updateUILabels(lang = currentLang()) {
@@ -51,6 +53,7 @@ export function createUiLabels(ctx) {
     setTitle(E.clearSource, t.clearBtnTitle);
     setTitle(E.clearBottom, t.clearBtnTitle);
     setTitle(E.micBottom, t.micBtnTitle);
+    setTitle(E.translateBottom, t.translateBtnLabel);
     setTitle(E.speakSource, t.speakBtnTitle);
     setTitle(E.speakTarget1, t.speakBtnTitle);
     setTitle(E.speakTarget2, t.speakBtnTitle);
