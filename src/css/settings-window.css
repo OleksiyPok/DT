@@ -66,6 +66,40 @@
   text-align: center;
 }
 
+/* Number of target languages: the same row as the number of configurations, a segmented 1 | 2 */
+.target-count-seg {
+  gap: 0;
+}
+.target-count-opt {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  font-size: 14px;
+  border-radius: 0;
+  border-width: 1px;
+  border-color: var(--border-strong);
+  background: none;
+  box-shadow: none;
+}
+.target-count-opt + .target-count-opt {
+  margin-left: -1px;
+}
+.target-count-opt:hover {
+  background: var(--surface-hover);
+}
+.target-count-opt.active {
+  position: relative;
+  z-index: 1;
+  color: var(--primary-text);
+  background: var(--primary);
+  border-color: var(--primary-active);
+}
+.target-count-opt.active:hover {
+  background: var(--primary-hover);
+}
+
 .mic-option {
   display: flex;
   align-items: center;

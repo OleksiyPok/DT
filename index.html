@@ -168,72 +168,77 @@
         </div>
 
         <div class="section-block-targets-wrapper">
-          <div class="section-block section-block-target-1">
-            <label for="targetLang1" class="target-lang-1-label">Target Language 1</label>
-            <div class="row controls-row">
-              <select id="targetLang1" class="target-lang-1-select" title="Target language 1">
-                <option value="ar">Arabic</option>
-                <option value="cs">Czech</option>
-                <option value="de">German</option>
-                <option value="en" selected>English</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="it">Italian</option>
-                <option value="nl">Dutch</option>
-                <option value="pl">Polish</option>
-                <option value="pt">Portuguese</option>
-                <option value="ru">Russian</option>
-                <option value="tr">Turkish</option>
-                <option value="uk">Ukrainian</option>
-              </select>
-              <div class="button-container">
-                <button type="button" id="copyTarget1" class="icon-btn" title="Copy translation 1">
-                  <svg class="ico" aria-hidden="true">
-                    <use href="#i-copy" />
-                  </svg>
-                </button>
-                <button type="button" id="speakTarget1" class="icon-btn" title="Play translation 1">
-                  <svg class="ico" aria-hidden="true">
-                    <use href="#i-speak" />
-                  </svg>
-                </button>
+          <button type="button" id="targetCountBtn" class="target-count-btn" data-count="2" title="Target languages: 2" aria-label="Target languages: 2">
+            <span class="tc-icon" aria-hidden="true"><span class="tc-rect"></span><span class="tc-rect tc-rect-2"></span></span>
+          </button>
+          <div class="targets-blocks" id="targetsBlocks">
+            <div class="section-block section-block-target-1">
+              <label for="targetLang1" class="target-lang-1-label">Target Language 1</label>
+              <div class="row controls-row">
+                <select id="targetLang1" class="target-lang-1-select" title="Target language 1">
+                  <option value="ar">Arabic</option>
+                  <option value="cs">Czech</option>
+                  <option value="de">German</option>
+                  <option value="en" selected>English</option>
+                  <option value="es">Spanish</option>
+                  <option value="fr">French</option>
+                  <option value="it">Italian</option>
+                  <option value="nl">Dutch</option>
+                  <option value="pl">Polish</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="ru">Russian</option>
+                  <option value="tr">Turkish</option>
+                  <option value="uk">Ukrainian</option>
+                </select>
+                <div class="button-container">
+                  <button type="button" id="copyTarget1" class="icon-btn" title="Copy translation 1">
+                    <svg class="ico" aria-hidden="true">
+                      <use href="#i-copy" />
+                    </svg>
+                  </button>
+                  <button type="button" id="speakTarget1" class="icon-btn" title="Play translation 1">
+                    <svg class="ico" aria-hidden="true">
+                      <use href="#i-speak" />
+                    </svg>
+                  </button>
+                </div>
               </div>
+              <textarea id="translatedText1" class="translated-text-1-textarea" placeholder="Translation 1" readonly></textarea>
             </div>
-            <textarea id="translatedText1" class="translated-text-1-textarea" placeholder="Translation 1" readonly></textarea>
-          </div>
 
-          <div class="section-block section-block-target-2">
-            <label for="targetLang2" class="target-lang-2-label">Target Language 2</label>
-            <div class="row controls-row">
-              <select id="targetLang2" class="target-lang-2-select" title="Target language 2">
-                <option value="ar">Arabic</option>
-                <option value="cs">Czech</option>
-                <option value="de">German</option>
-                <option value="en">English</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="it">Italian</option>
-                <option value="nl">Dutch</option>
-                <option value="pl">Polish</option>
-                <option value="pt">Portuguese</option>
-                <option value="ru">Russian</option>
-                <option value="tr">Turkish</option>
-                <option value="uk" selected>Ukrainian</option>
-              </select>
-              <div class="button-container">
-                <button type="button" id="copyTarget2" class="icon-btn" title="Copy translation 2">
-                  <svg class="ico" aria-hidden="true">
-                    <use href="#i-copy" />
-                  </svg>
-                </button>
-                <button type="button" id="speakTarget2" class="icon-btn" title="Play translation 2">
-                  <svg class="ico" aria-hidden="true">
-                    <use href="#i-speak" />
-                  </svg>
-                </button>
+            <div class="section-block section-block-target-2">
+              <label for="targetLang2" class="target-lang-2-label">Target Language 2</label>
+              <div class="row controls-row">
+                <select id="targetLang2" class="target-lang-2-select" title="Target language 2">
+                  <option value="ar">Arabic</option>
+                  <option value="cs">Czech</option>
+                  <option value="de">German</option>
+                  <option value="en">English</option>
+                  <option value="es">Spanish</option>
+                  <option value="fr">French</option>
+                  <option value="it">Italian</option>
+                  <option value="nl">Dutch</option>
+                  <option value="pl">Polish</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="ru">Russian</option>
+                  <option value="tr">Turkish</option>
+                  <option value="uk" selected>Ukrainian</option>
+                </select>
+                <div class="button-container">
+                  <button type="button" id="copyTarget2" class="icon-btn" title="Copy translation 2">
+                    <svg class="ico" aria-hidden="true">
+                      <use href="#i-copy" />
+                    </svg>
+                  </button>
+                  <button type="button" id="speakTarget2" class="icon-btn" title="Play translation 2">
+                    <svg class="ico" aria-hidden="true">
+                      <use href="#i-speak" />
+                    </svg>
+                  </button>
+                </div>
               </div>
+              <textarea id="translatedText2" class="translated-text-2-textarea" placeholder="Translation 2" readonly></textarea>
             </div>
-            <textarea id="translatedText2" class="translated-text-2-textarea" placeholder="Translation 2" readonly></textarea>
           </div>
         </div>
 
@@ -312,6 +317,14 @@
                 </div>
               </div>
 
+              <div class="preset-count-wrapper" id="targetCountWrapper">
+                <div class="preset-title" id="labelTargetCount">Target languages</div>
+                <div class="preset-count-group target-count-seg" id="targetCountSeg" role="group">
+                  <button type="button" class="target-count-opt" data-count="1">1</button>
+                  <button type="button" class="target-count-opt" data-count="2">2</button>
+                </div>
+              </div>
+
               <div class="preset-wrapper" id="presetLangWrapper">
                 <div class="preset-title" id="labelPresetLanguages">Languages</div>
                 <div class="preset-tabs" id="langPresetTabs" role="group"></div>
@@ -324,7 +337,7 @@
                   <label for="presetTargetLang1" id="labelPresetTargetLang1">Target Language 1</label>
                   <select id="presetTargetLang1" class="preset-lang-select" title="Target language 1"></select>
                 </div>
-                <div class="preset-lang-group">
+                <div class="preset-lang-group" id="presetTargetLang2Group">
                   <label for="presetTargetLang2" id="labelPresetTargetLang2">Target Language 2</label>
                   <select id="presetTargetLang2" class="preset-lang-select" title="Target language 2"></select>
                 </div>

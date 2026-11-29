@@ -156,13 +156,77 @@
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
 }
+/* Translations: a narrow strip on the left (number of target languages) and the blocks */
 .section-block-targets-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: var(--block-gap);
+  flex-direction: row;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
   margin-top: var(--block-gap);
 }
-.section-block-targets-wrapper .section-block {
+/* The blocks: one under the other (phone); side by side from 576px (responsive.css) */
+.targets-blocks {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: var(--block-gap);
+  min-width: 0;
+}
+.targets-blocks .section-block {
   margin-top: 0;
+}
+
+/* The strip is as high as the visible blocks (one or two). Its mark shows the current state:
+   one or two rectangles of the same size, stacked like the blocks on a phone,
+   side by side like the blocks on a tablet. Pressing it switches to the other state. */
+.target-count-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  max-width: 24px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--text-color);
+  border-radius: 6px;
+}
+/* A bigger touch area than the strip itself (it does not reach the blocks) */
+.target-count-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  right: -4px;
+}
+.tc-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tc-rect {
+  display: block;
+  width: 14px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.target-count-btn[data-count="1"] .tc-rect-2 {
+  display: none;
+}
+.target-count-btn:active {
+  color: var(--icon-active-color, var(--primary-active));
+}
+/* Hover colour only for a real mouse: on touch screens it would stay after a tap */
+@media (hover: hover) {
+  .target-count-btn:hover {
+    color: var(--icon-hover-color, var(--primary));
+  }
+}
+.target-count-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }

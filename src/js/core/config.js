@@ -1,7 +1,7 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "2.10.6";
+export const APP_VERSION = "2.11.1";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "DT-settings";
@@ -67,6 +67,8 @@ export const BUTTON_SECTIONS = [
   {
     key: "target2",
     labelKey: "targetLang2Label",
+    // Hidden in the settings while only one target language is used
+    secondTarget: true,
     buttons: [
       { key: "copy", id: "copyTarget2", textKey: "copyBtnTitle" },
       { key: "speak", id: "speakTarget2", textKey: "speakBtnTitle" },

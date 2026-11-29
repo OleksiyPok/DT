@@ -32,6 +32,8 @@ export const SELECTORS = {
   sourceLangLabel: ".source-lang-label",
   targetLang1Label: ".target-lang-1-label",
   targetLang2Label: ".target-lang-2-label",
+  targetCountBtn: "#targetCountBtn",
+  targetBlock2: ".section-block-target-2",
   sourceText: "#sourceText",
   translatedText1: "#translatedText1",
   translatedText2: "#translatedText2",
@@ -55,6 +57,9 @@ export const SELECTORS = {
   // Settings window
   labelPresets: "#labelPresets",
   labelPresetCount: "#labelPresetCount",
+  labelTargetCount: "#labelTargetCount",
+  targetCountSeg: "#targetCountSeg",
+  presetTargetLang2Group: "#presetTargetLang2Group",
   presetCountSelect: "#presetCountSelect",
   labelPresetLanguages: "#labelPresetLanguages",
   langPresetTabs: "#langPresetTabs",
@@ -88,6 +93,7 @@ export function createUiContext({ bus, store, config, utils, langLoader }) {
     view: {
       presets: [], // saved configurations
       presetCount: 1, // configurations shown (1..PRESET_MAX)
+      targetCount: 2, // translation blocks shown (1 or 2); common to all configurations
       activePreset: 1, // configuration applied on the main screen
       editLangPreset: 1, // configuration shown in the "Languages" block of the settings
       editBtnPreset: 1, // configuration shown in the "Visible buttons" block of the settings

@@ -25,17 +25,23 @@ function getFields() {
 
 // Translation 1 and 2 are side by side (wide layout) or one under the other (narrow layout)
 function targetsAreSideBySide(fields) {
+  if (fields.target2.offsetParent === null) return false;
   const a = fields.target1.getBoundingClientRect();
   const b = fields.target2.getBoundingClientRect();
   return b.top < a.bottom - 1;
 }
 
-// Which fields follow the field that the user is resizing
+// Translation 2 is hidden when only one target language is used
+const isShown = (el) => el.offsetParent !== null;
+
+// Which fields follow the field that the user is resizing (a hidden field keeps its height)
 function followers(name, fields) {
-  if (name === "source") return [fields.target1, fields.target2];
-  if (name === "target1") return [fields.target2];
+  let list;
+  if (name === "source") list = [fields.target1, fields.target2];
+  else if (name === "target1") list = [fields.target2];
   // name === "target2"
-  return targetsAreSideBySide(fields) ? [fields.target1] : [];
+  else list = targetsAreSideBySide(fields) ? [fields.target1] : [];
+  return list.filter(isShown);
 }
 
 function minHeightOf(el) {

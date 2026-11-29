@@ -2,7 +2,7 @@
 import { PRESET_LANG_FIELDS, SERVICES, STORAGE_KEY } from "./config.js";
 import { THEME_VALUES, resolveThemaKey } from "./theme-registry.js";
 import { EventTypes } from "./event-types.js";
-import { clampCount, clampPreset, normalizePresets, pickLang } from "./presets.js";
+import { clampCount, clampPreset, clampTargetCount, normalizePresets, pickLang } from "./presets.js";
 
 export function createState({ bus, config }) {
   const Storage = {
@@ -53,6 +53,7 @@ export function createState({ bus, config }) {
       clearOnMic: bool(src.clearOnMic, base.clearOnMic),
       bottomButtons: bool(src.bottomButtons, base.bottomButtons),
       overwriteLangs: bool(src.overwriteLangs, base.overwriteLangs),
+      targetCount: clampTargetCount(src.targetCount, clampTargetCount(base.targetCount)),
       presetCount,
       activePreset,
       presets,

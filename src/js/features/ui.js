@@ -14,6 +14,7 @@ import { createUiLabels } from "./ui-labels.js";
 import { createUiMirrors } from "./ui-mirrors.js";
 import { createUiPresets } from "./ui-presets.js";
 import { createUiSelects } from "./ui-selects.js";
+import { createUiTargets } from "./ui-targets.js";
 
 // Delay of auto-translation while the user types (ms)
 const AUTO_TRANSLATE_DELAY = 700;
@@ -26,6 +27,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     theme.updateLabels(texts);
     buttons.updateTexts(texts);
     presets.updateTitles(texts);
+    targets.updateTexts(texts);
     selects.updateLangNames(lang);
     mirrors.sync();
   };
@@ -38,6 +40,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const selects = createUiSelects(ctx);
   const buttons = createUiButtons(ctx);
   const presets = createUiPresets(ctx, buttons);
+  const targets = createUiTargets(ctx);
   const settingsWindow = createModals({ elements, mirrors });
   theme.renderThemeSelectOptions();
   buttons.renderOptions();
@@ -63,6 +66,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
 
     view.presets = s.presets;
     view.presetCount = s.presetCount;
+    view.targetCount = s.targetCount;
     view.activePreset = s.activePreset;
     view.editLangPreset = view.activePreset;
     view.editBtnPreset = view.activePreset;
@@ -81,6 +85,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     theme.applyThemeFromSettings({ thema: s.thema });
 
     buttons.applyVisibility();
+    targets.apply();
     presets.updateButtons();
     presets.syncEditor();
     updateUILabels(s.uiLang);
@@ -101,6 +106,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       bottomButtons: E.bottomButtons.checked,
       overwriteLangs: E.overwriteLangs.checked,
       presetCount: view.presetCount,
+      targetCount: view.targetCount,
       activePreset: view.activePreset,
       presets: view.presets,
     };
@@ -295,6 +301,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   function init() {
     bindAppearance();
     bindPresets();
+    targets.bind();
     bindTranslation();
     bindTextButtons();
     bindWindows();
@@ -308,6 +315,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     updateUILabels,
     applySettingsToUI,
     readSettingsFromUI,
+    getTargetCount: () => view.targetCount,
     setDeveloperVisibility,
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,

@@ -14,6 +14,12 @@ export function clampCount(value, fallback = 1) {
   return Number.isInteger(n) && n >= 1 && n <= PRESET_MAX ? n : fallback;
 }
 
+// Number of target languages (translation blocks) on the main screen: 1 or 2
+export function clampTargetCount(value, fallback = 2) {
+  const n = Number(value);
+  return n === 1 || n === 2 ? n : fallback;
+}
+
 export function pickLang(value, fallback) {
   return LANG_CODES.includes(value) ? value : fallback;
 }

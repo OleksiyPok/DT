@@ -48,23 +48,26 @@ export function createTranslate({ bus, ui }) {
     const src = E.sourceLang.value;
     const t1 = E.targetLang1.value;
     const t2 = E.targetLang2.value;
+    // With one target language the second request is not sent at all
+    const two = ui.getTargetCount() === 2;
     const request = ++lastRequest;
 
     setLoadingState(true);
     E.translatedText1.value = "...";
-    E.translatedText2.value = "...";
+    E.translatedText2.value = two ? "..." : "";
 
     try {
-      const [result1, result2] = await Promise.all([service.translate(text, src, t1), service.translate(text, src, t2)]);
+      const [result1, result2] = await Promise.all([service.translate(text, src, t1), two ? service.translate(text, src, t2) : ""]);
       if (request !== lastRequest) return;
       E.translatedText1.value = result1;
-      E.translatedText2.value = result2;
+      // The switch may have been changed while the request was running
+      E.translatedText2.value = ui.getTargetCount() === 2 ? result2 : "";
     } catch (err) {
       console.error("Translation failed:", err);
       if (request !== lastRequest) return;
       const message = `${ui.getTexts().translationError} (${service.name})`;
       E.translatedText1.value = message;
-      E.translatedText2.value = message;
+      E.translatedText2.value = two ? message : "";
     } finally {
       if (request === lastRequest) setLoadingState(false);
     }

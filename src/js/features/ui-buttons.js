@@ -21,6 +21,7 @@ export function createUiButtons(ctx) {
     BUTTON_SECTIONS.forEach((section) => {
       const group = document.createElement("div");
       group.className = "button-visibility-group";
+      group.dataset.sectionGroup = section.key;
 
       const title = document.createElement("div");
       title.className = "button-visibility-title";
