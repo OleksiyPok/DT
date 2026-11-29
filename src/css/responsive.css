@@ -27,6 +27,15 @@
     height: 14px;
   }
 
+  /* The chevron turns the same way: right = open the second block, left = close it */
+  .target-count-btn[data-count="1"] .tc-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .target-count-btn[data-count="2"] .tc-chevron {
+    transform: rotate(90deg);
+  }
+
   .translate-control-row {
     flex-wrap: nowrap;
     justify-content: space-between;

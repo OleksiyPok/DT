@@ -36,6 +36,12 @@ body {
   background: var(--selection-bg);
   color: var(--selection-text);
 }
+/* Until the app has applied the saved settings the page is not shown (theme-boot.js sets the class,
+   app.js removes it): no flash of all buttons and both translation blocks before the hidden ones go away.
+   The page keeps its layout (visibility, not display), so the sizes are already known. */
+html.app-loading .scroll-container {
+  visibility: hidden;
+}
 .scroll-container {
   height: calc(var(--vh, 1vh) * 100);
   overflow-y: auto;

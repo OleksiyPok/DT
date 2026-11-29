@@ -62,6 +62,8 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     document.addEventListener("keydown", handleKeyControls);
 
     bus.emit(EventTypes.APP_INIT);
+    // The saved settings are applied: the page can be shown (see theme-boot.js)
+    document.documentElement.classList.remove("app-loading");
     bus.emit(EventTypes.TRANSLATE_IF_AUTO);
   }
 

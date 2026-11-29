@@ -31,6 +31,13 @@
 
   html.classList.add(theme);
 
+  // The page stays hidden until app.js has applied the saved settings (see base.css).
+  // The timer is a safety net: if the app fails to start, the page is shown anyway.
+  html.classList.add("app-loading");
+  setTimeout(function () {
+    html.classList.remove("app-loading");
+  }, 4000);
+
   // The mode icon comes from the SVG sprite in index.html; the app sets its title later.
   function setInitialModeIcon() {
     var icon = document.getElementById("themaModeIcon");
