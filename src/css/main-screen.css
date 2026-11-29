@@ -188,7 +188,7 @@
   flex: 0 0 24px;
   width: 24px;
   max-width: 24px;
-  min-height: 44px;
+  min-height: 52px;
   padding: 0;
   color: var(--text-color);
   border-radius: 6px;
@@ -220,13 +220,31 @@
 .target-count-btn:active {
   color: var(--icon-active-color, var(--primary-active));
 }
-/* Hover colour only for a real mouse: on touch screens it would stay after a tap */
-@media (hover: hover) {
-  .target-count-btn:hover {
-    color: var(--icon-hover-color, var(--primary));
-  }
+/* No hover and no focus highlight: the strip only changes when it is pressed */
+.target-count-btn:hover {
+  color: var(--text-color);
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
 }
+.target-count-btn:focus,
 .target-count-btn:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
+  outline: none;
+}
+/* Chevron at the bottom of the strip: down = the second language can be opened (one is shown),
+   up = it can be closed (two are shown) */
+.tc-chevron {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.target-count-btn[data-count="2"] .tc-chevron {
+  transform: rotate(180deg);
 }
