@@ -1,7 +1,7 @@
 <div class="help-content" lang="en" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Program Purpose</h2>
-    <p>Dual Translator translates the text you enter into <b>two languages</b> at once. You enter the text one time (type it, paste it or dictate it) and the program shows two translations side by side. You can copy or listen to each result.</p>
+    <p>Dual Translator translates the text you enter into <b>one or two languages</b> at once. You enter the text one time (type it, paste it or dictate it) and the program shows the translations one under the other. You can copy or listen to each result.</p>
     <p>For language combinations you use often there are <b>configurations</b>: each one stores three languages (the source and two target languages) and a set of visible buttons. You switch between them with one tap.</p>
     <p>The interface is available in 13 languages: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -49,42 +49,39 @@
       <li value="9">
         <b>Clear</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): erases the source text and both translations.
       </li>
-      <li value="10"><b>Auto-translate</b>: when the box is checked, the translation appears by itself as soon as you enter text or change a language.</li>
-      <li value="11">
+      <li value="10"><b>Auto-translate</b>: when the box is checked, the translation appears by itself a moment after you stop typing (the pause is set in the settings) or when you change a language.</li>
+      <li value="11"><b>Translate</b> button: translates at once. It is visible only while Auto-translate is off. On a computer the <kbd>Enter</kbd> key does the same (<kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line).</li>
+      <li value="12">
         <b>Target Language 1</b> and its translation. The
         <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg>
         and
         <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>
         buttons copy and play the translation.
       </li>
-      <li value="12"><b>Target Language 2</b> and the second translation with the same buttons.</li>
+      <li value="13"><b>Target Language 2</b> and the second translation with the same buttons.</li>
+      <li value="14"><b>Number of target languages</b>: the strip to the left of the translations. Press it to switch between one and two translations. The choice is the same for all configurations; each configuration keeps its own second language, and it comes back when you show the second translation again. With one translation the second request is not sent.</li>
+      <li value="15"><b>Clear</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): an extra button at the bottom of the screen. It is hidden when the text is cleared by the microphone (see "Settings").</li>
+      <li value="16"><b>Microphone</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): an extra large button for dictation, handy for one-hand use.</li>
+      <li value="17"><b>Translate</b>: an extra button, visible only while Auto-translate is off.</li>
     </ol>
+    <p class="help-note">The three extra buttons at the bottom (15-17) are shown only if "Extra microphone button" is on in the settings.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>How to use</h2>
     <ol class="help-steps">
-      <li>Choose the <b>source language</b> and the two <b>target languages</b>, or press the button of the configuration you need.</li>
+      <li>Choose the <b>source language</b> and the <b>target languages</b>, or press the button of the configuration you need.</li>
       <li>
         Type the text, paste it with
         <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg>
         or dictate it with the microphone
         <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>If <b>Auto-translate</b> is on, both translations appear by themselves. If it is off, press the <b>Translate</b> button.</li>
+      <li>If <b>Auto-translate</b> is on, the translations appear by themselves after a short pause. If it is off, press the <b>Translate</b> button.</li>
       <li>
         Copy a translation with
         <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> or listen to it with <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Source block with Auto-translate off: the Translate button is visible" loading="lazy" />
-      <figcaption>Auto-translate off: the Translate button appears</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>"Auto-translate" box</b>: uncheck it to translate only with the button.</li>
-      <li value="2"><b>"Translate" button</b>: visible only while Auto-translate is off.</li>
     </ol>
 
     <p class="help-note">Translation is done by an online service, so an internet connection is required. Free services can have a daily limit on the amount of text.</p>
@@ -128,13 +125,14 @@
       button. It consists of blocks; scrolling takes you from block to block, and a fraction in the corner shows the number of the current block over the total number of blocks. A change is applied at once.
     </p>
 
-    <h3>Configurations</h3>
+    <h3>Configurations and target languages</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Settings: number of configurations" loading="lazy" />
-      <figcaption>Configurations</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Settings: number of configurations and target languages" loading="lazy" />
+      <figcaption>Configurations and target languages</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Number</b>: how many configuration buttons to show on the main screen, from 1 to 6.</li>
+      <li value="2"><b>Target languages</b>: 1 or 2 translations. The same switch as the strip on the main screen (see "Main screen").</li>
     </ol>
 
     <h3>Languages</h3>
@@ -163,14 +161,15 @@
     </ol>
     <p>Uncheck a box and the button disappears from the main screen for this configuration. This way you can keep only what you need. Every configuration has its own set of buttons.</p>
 
-    <h3>Microphone</h3>
+    <h3>Auto-translate delay and microphone</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Settings: extra microphone button and clearing on dictation" loading="lazy" />
-      <figcaption>Microphone</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Settings: auto-translate delay, extra buttons and clearing on dictation" loading="lazy" />
+      <figcaption>Auto-translate delay and microphone</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Extra microphone button</b>: shows large Clear and Microphone buttons at the bottom of the main screen.</li>
-      <li value="2"><b>Clear text when the microphone starts</b>: the input field is cleared before each dictation.</li>
+      <li value="1"><b>Auto-translate delay (seconds)</b>: how long the program waits after your last keystroke before it translates by itself: from 1 to 10 seconds. A short delay is faster, a longer one gives you time to finish the phrase and saves the daily limit of the service. It has no effect when Auto-translate is off.</li>
+      <li value="2"><b>Extra microphone button</b>: shows the large Clear, Microphone and Translate buttons at the bottom of the main screen.</li>
+      <li value="3"><b>Clear text when the microphone starts</b>: the input field is cleared before each dictation.</li>
     </ol>
 
     <h3>Interface, theme and mode</h3>
