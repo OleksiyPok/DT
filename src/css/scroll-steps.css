@@ -12,6 +12,10 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* The first step is the very top of the page, with the air above the title */
+.titles-container {
+  scroll-margin-top: 12px;
+}
 /* Shows the 2nd divider line (bottom border of the row above) */
 .preset-row {
   scroll-margin-top: 1px;

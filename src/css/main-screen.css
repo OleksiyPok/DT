@@ -191,6 +191,8 @@
   min-height: 52px;
   padding: 0;
   color: var(--text-color);
+  /* The frame has the same colour as the frames of the blocks */
+  border-color: var(--border-color);
   border-radius: 6px;
 }
 /* A bigger touch area than the strip itself (it does not reach the blocks) */
@@ -224,7 +226,7 @@
 .target-count-btn:hover {
   color: var(--text-color);
   background: var(--primary-bg);
-  border-color: var(--primary-border);
+  border-color: var(--border-color);
 }
 .target-count-btn:focus,
 .target-count-btn:focus-visible {
