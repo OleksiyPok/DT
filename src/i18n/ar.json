@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "ترجمة تلقائية",
+    "autoTranslateDelayLabel": "تأخير الترجمة التلقائية (بالثواني)",
     "clearBtnTitle": "مسح",
     "clearOnMicLabel": "مسح النص عند تشغيل الميكروفون",
     "closeBtnTitle": "إغلاق",

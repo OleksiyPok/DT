@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "Auto-translate",
+    "autoTranslateDelayLabel": "Auto-translate delay (seconds)",
     "clearBtnTitle": "Clear",
     "clearOnMicLabel": "Clear text when the microphone starts",
     "closeBtnTitle": "Close",

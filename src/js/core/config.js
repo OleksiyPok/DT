@@ -1,7 +1,7 @@
 // Constants and the default settings (config/config.json).
 
 // Shown on the main screen (change it with every change of the app)
-export const APP_VERSION = "2.11.4";
+export const APP_VERSION = "2.11.9";
 
 // Key of the saved settings in localStorage
 export const STORAGE_KEY = "DT-settings";
@@ -41,6 +41,11 @@ export const MYMEMORY_DAILY_LIMIT = 5000;
 
 // Values of <select id="serviceSelect">
 export const SERVICES = Object.freeze(["mymemory", "libretranslate", "google"]);
+
+// Pause after typing before auto-translation starts (seconds); the same values as in
+// <select id="autoTranslateDelay">
+export const AUTO_TRANSLATE_DELAYS = Object.freeze([1, 1.5, 2, 3, 4, 5, 7, 10]);
+export const AUTO_TRANSLATE_DELAY_DEFAULT = 2;
 
 // Buttons whose visibility is configurable, grouped by main-screen section.
 // key = name in saved settings, id = DOM id, textKey = key in the UI texts (the label in the settings).

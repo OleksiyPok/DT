@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "Automatický překlad",
+    "autoTranslateDelayLabel": "Prodleva automatického překladu (sekundy)",
     "clearBtnTitle": "Vymazat",
     "clearOnMicLabel": "Vymazat text po zapnutí mikrofonu",
     "closeBtnTitle": "Zavřít",

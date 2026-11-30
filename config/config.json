@@ -3,6 +3,7 @@
   "thema": "theme-warmorange-normal",
   "service": "mymemory",
   "autoTranslate": false,
+  "autoTranslateDelay": 2,
   "clearOnMic": true,
   "bottomButtons": true,
   "overwriteLangs": true,

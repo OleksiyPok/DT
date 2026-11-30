@@ -78,6 +78,8 @@ export const SELECTORS = {
   bottomButtons: "#bottomButtons",
   labelClearOnMic: "#labelClearOnMic",
   clearOnMic: "#clearOnMic",
+  labelAutoDelay: "#labelAutoDelay",
+  autoTranslateDelay: "#autoTranslateDelay",
 };
 
 // ctx = { bus, store, config, utils, langLoader, elements, view } is passed to every ui-*.js module

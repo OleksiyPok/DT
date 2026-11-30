@@ -74,6 +74,8 @@ export function createUiLabels(ctx) {
     setText(E.labelOverwriteLangs, t.overwriteLangsLabel);
     setText(E.labelBottomButtons, t.bottomButtonsLabel);
     setText(E.labelClearOnMic, t.clearOnMicLabel);
+    setText(E.labelAutoDelay, t.autoTranslateDelayLabel);
+    if (E.autoTranslateDelay && t.autoTranslateDelayLabel) E.autoTranslateDelay.title = t.autoTranslateDelayLabel;
     setText(E.settingsTitle, t.settingsTitle);
     setText(E.helpTitle, t.helpBtnTitle);
     setText(E.labelPresetSourceLang, t.sourceLangLabel);

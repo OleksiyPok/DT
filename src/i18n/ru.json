@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "Автоперевод",
+    "autoTranslateDelayLabel": "Задержка автоперевода (секунды)",
     "clearBtnTitle": "Очистить",
     "clearOnMicLabel": "Очищать текст при включении микрофона",
     "closeBtnTitle": "Закрыть",

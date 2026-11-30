@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "Traducción automática",
+    "autoTranslateDelayLabel": "Retraso de la traducción automática (segundos)",
     "clearBtnTitle": "Borrar",
     "clearOnMicLabel": "Borrar el texto al iniciar el micrófono",
     "closeBtnTitle": "Cerrar",

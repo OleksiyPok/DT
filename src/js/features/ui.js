@@ -16,9 +16,6 @@ import { createUiPresets } from "./ui-presets.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createUiTargets } from "./ui-targets.js";
 
-// Delay of auto-translation while the user types (ms)
-const AUTO_TRANSLATE_DELAY = 700;
-
 export function createUI({ bus, store, config, langLoader, utils }) {
   const ctx = createUiContext({ bus, store, config, utils, langLoader });
   cacheElements(ctx);
@@ -79,6 +76,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
 
     E.autoTranslate.checked = s.autoTranslate;
     E.clearOnMic.checked = s.clearOnMic;
+    E.autoTranslateDelay.value = String(s.autoTranslateDelay);
     E.bottomButtons.checked = s.bottomButtons;
     E.overwriteLangs.checked = s.overwriteLangs;
 
@@ -103,6 +101,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       targetLang2: E.targetLang2.value,
       autoTranslate: E.autoTranslate.checked,
       clearOnMic: E.clearOnMic.checked,
+      autoTranslateDelay: Number(E.autoTranslateDelay.value),
       bottomButtons: E.bottomButtons.checked,
       overwriteLangs: E.overwriteLangs.checked,
       presetCount: view.presetCount,
@@ -194,6 +193,14 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     const E = elements;
     let debounceTimer;
 
+    // Translates at once; a pending auto-translation is no longer needed
+    const translateNow = () => {
+      clearTimeout(debounceTimer);
+      bus.emit(EventTypes.TRANSLATE_RUN);
+    };
+
+    E.autoTranslateDelay.addEventListener("change", saveFromUI);
+
     E.serviceSelect.addEventListener("change", () => {
       saveFromUI();
       bus.emit(EventTypes.TRANSLATE_IF_AUTO);
@@ -221,12 +228,24 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     E.sourceText.addEventListener("input", () => {
       if (E.autoTranslate.checked) {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => bus.emit(EventTypes.TRANSLATE_RUN), AUTO_TRANSLATE_DELAY);
+        debounceTimer = setTimeout(translateNow, Number(E.autoTranslateDelay.value) * 1000);
       }
       saveFromUI();
     });
 
-    [E.manualTranslateBtn, E.translateBottom].forEach((button) => button.addEventListener("click", () => bus.emit(EventTypes.TRANSLATE_RUN)));
+    [E.manualTranslateBtn, E.translateBottom].forEach((button) => button.addEventListener("click", translateNow));
+
+    // Computer: Enter = the "Translate" button, Shift+Enter = new line (the default of the textarea).
+    // Phone / tablet (finger): the Enter key of the on-screen keyboard stays "new line".
+    const touchOnly = window.matchMedia("(hover: none) and (pointer: coarse)");
+    E.sourceText.addEventListener("keydown", (e) => {
+      if (touchOnly.matches || e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+      // Enter that confirms the input of an IME is left alone
+      if (e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      // Like the button: nothing happens while a translation is running
+      if (!e.repeat && !E.manualTranslateBtn.disabled) translateNow();
+    });
   }
 
   function bindTextButtons() {

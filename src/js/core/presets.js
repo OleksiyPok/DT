@@ -1,5 +1,5 @@
 // Configurations (presets): checking of saved data. Pure functions, no DOM access.
-import { BUTTON_SECTIONS, PRESET_MAX, buildDefaultButtons } from "./config.js";
+import { AUTO_TRANSLATE_DELAYS, AUTO_TRANSLATE_DELAY_DEFAULT, BUTTON_SECTIONS, PRESET_MAX, buildDefaultButtons } from "./config.js";
 
 // The languages of the configurations (the same as the languages of the interface)
 export const LANG_CODES = ["ar", "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "ru", "tr", "uk"];
@@ -18,6 +18,11 @@ export function clampCount(value, fallback = 1) {
 export function clampTargetCount(value, fallback = 2) {
   const n = Number(value);
   return n === 1 || n === 2 ? n : fallback;
+}
+
+export function clampDelay(value, fallback = AUTO_TRANSLATE_DELAY_DEFAULT) {
+  const n = Number(value);
+  return AUTO_TRANSLATE_DELAYS.includes(n) ? n : fallback;
 }
 
 export function pickLang(value, fallback) {

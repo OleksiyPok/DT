@@ -43,15 +43,18 @@
   text-align: left;
 }
 
-/* Number of configurations: one compact row with a narrow selector */
+/* Configurations and target languages: one block of compact rows */
 .preset-count-wrapper {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.settings-row {
+  display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 12px;
-  padding-top: 8px;
-  padding-bottom: 8px;
 }
 .preset-count-group {
   flex-direction: row;
@@ -66,7 +69,17 @@
   text-align: center;
 }
 
-/* Number of target languages: the same row as the number of configurations, a segmented 1 | 2 */
+/* Auto-translate delay: the same row; a long label wraps */
+.auto-delay-label {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+}
+.preset-count-group select.auto-delay-select {
+  width: 62px;
+}
+
+/* Number of target languages: a segmented 1 | 2 */
 .target-count-seg {
   gap: 0;
 }

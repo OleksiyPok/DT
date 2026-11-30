@@ -1,6 +1,7 @@
 {
   "ui": {
     "autoTranslateLabel": "Otomatik çeviri",
+    "autoTranslateDelayLabel": "Otomatik çeviri gecikmesi (saniye)",
     "clearBtnTitle": "Temizle",
     "clearOnMicLabel": "Mikrofon açıldığında metni temizle",
     "closeBtnTitle": "Kapat",

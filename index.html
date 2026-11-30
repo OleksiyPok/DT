@@ -303,26 +303,27 @@
           <div class="scroll-hint scroll-hint-right" id="scrollHintRight" aria-hidden="true"><span class="hint-up"></span><span class="hint-down"></span></div>
           <div class="app-modal-body" id="settingsBody">
             <div id="settingsAppContent" class="settings-app-content">
-              <div class="preset-count-wrapper" id="presetCountWrapper">
-                <div class="preset-title" id="labelPresets">Configurations</div>
-                <div class="preset-count-group">
-                  <label for="presetCountSelect" id="labelPresetCount">Number</label>
-                  <select id="presetCountSelect" class="preset-count-select" title="Number of configurations">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3" selected>3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                  </select>
+              <div class="preset-count-wrapper" id="generalWrapper">
+                <div class="settings-row" id="presetCountWrapper">
+                  <div class="preset-title" id="labelPresets">Configurations</div>
+                  <div class="preset-count-group">
+                    <label for="presetCountSelect" id="labelPresetCount">Number</label>
+                    <select id="presetCountSelect" class="preset-count-select" title="Number of configurations">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3" selected>3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
-
-              <div class="preset-count-wrapper" id="targetCountWrapper">
-                <div class="preset-title" id="labelTargetCount">Target languages</div>
-                <div class="preset-count-group target-count-seg" id="targetCountSeg" role="group">
-                  <button type="button" class="target-count-opt" data-count="1">1</button>
-                  <button type="button" class="target-count-opt" data-count="2">2</button>
+                <div class="settings-row" id="targetCountWrapper">
+                  <div class="preset-title" id="labelTargetCount">Target languages</div>
+                  <div class="preset-count-group target-count-seg" id="targetCountSeg" role="group">
+                    <button type="button" class="target-count-opt" data-count="1">1</button>
+                    <button type="button" class="target-count-opt" data-count="2">2</button>
+                  </div>
                 </div>
               </div>
 
@@ -356,6 +357,21 @@
               </div>
 
               <div class="mic-wrapper" id="micWrapper">
+                <div class="settings-row" id="autoDelayWrapper">
+                  <label class="preset-title auto-delay-label" for="autoTranslateDelay" id="labelAutoDelay">Auto-translate delay (seconds)</label>
+                  <div class="preset-count-group">
+                    <select id="autoTranslateDelay" class="auto-delay-select" title="Auto-translate delay (seconds)">
+                      <option value="1">1</option>
+                      <option value="1.5">1.5</option>
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="7">7</option>
+                      <option value="10">10</option>
+                    </select>
+                  </div>
+                </div>
                 <label class="mic-option" for="bottomButtons">
                   <input type="checkbox" id="bottomButtons" class="mic-checkbox" />
                   <span id="labelBottomButtons">Extra microphone button</span>
