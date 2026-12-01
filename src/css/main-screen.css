@@ -3,10 +3,18 @@
   --lang-select-w: 160px;
 }
 
-/* Name of the author: a link (e-mail) that looks like the plain text */
-.author-link {
+/* Name of the author: a link (e-mail) that looks exactly like the plain text:
+   no underline, no colour change, no focus frame, no tap flash on a phone */
+.author-link,
+.author-link:hover,
+.author-link:active,
+.author-link:visited,
+.author-link:focus,
+.author-link:focus-visible {
   text-decoration: none;
   color: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ---------- Top row: help, settings, theme mode ---------- */
