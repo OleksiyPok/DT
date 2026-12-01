@@ -136,3 +136,40 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.app-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border-color);
+}
+.app-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .app-menu-item:disabled:hover {
+    background: transparent;
+  }
+}
+
+/* Short message at the bottom ("Copied") */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  font-size: 15px;
+  color: var(--text-color);
+  text-align: center;
+  background: var(--background-color);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px var(--shadow-medium);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast.hidden {
+  display: none;
+}

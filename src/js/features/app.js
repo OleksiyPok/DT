@@ -3,7 +3,7 @@ import { APP_VERSION } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 import { initMyMemoryUsage } from "./mymemory-usage.js";
 
-export function createApp({ bus, config, langLoader, store, ui, utils, developer }) {
+export function createApp({ bus, config, langLoader, store, ui, utils, developer, share }) {
   // F1 opens the help window (and not the help of the browser); Esc closes the open window
   function handleKeyControls(event) {
     const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen();
@@ -66,7 +66,8 @@ export function createApp({ bus, config, langLoader, store, ui, utils, developer
     bus.emit(EventTypes.APP_INIT);
     // The saved settings are applied: the page can be shown (see theme-boot.js)
     document.documentElement.classList.remove("app-loading");
-    bus.emit(EventTypes.TRANSLATE_IF_AUTO);
+    // A link with a shared translation shows it as it is, without a new request
+    if (!share.applyFromLocation()) bus.emit(EventTypes.TRANSLATE_IF_AUTO);
   }
 
   return { init };

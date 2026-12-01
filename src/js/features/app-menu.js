@@ -42,6 +42,7 @@ export function createAppMenu({ bus, getTexts }) {
     set("menuHelpText", t.helpBtnTitle);
     set("menuSettingsText", t.settingsBtnTitle);
     set("menuAboutText", t.aboutLabel);
+    set("menuShareText", t.shareLabel);
     set("aboutTitle", t.aboutLabel);
     set("aboutDescription", t.aboutDescription);
     set("aboutAuthorLabel", t.aboutAuthorLabel);
@@ -69,10 +70,11 @@ export function createAppMenu({ bus, getTexts }) {
       help: () => bus.emit(EventTypes.UI_HELP_MODAL_OPEN),
       settings: () => bus.emit(EventTypes.UI_SETTINGS_MODAL_OPEN),
       about: () => bus.emit(EventTypes.UI_ABOUT_MODAL_OPEN),
+      share: () => bus.emit(EventTypes.SHARE_RUN),
     };
     menu.addEventListener("click", (e) => {
       const item = e.target.closest("[data-action]");
-      if (!item) return;
+      if (!item || item.disabled) return;
       closeMenu();
       actions[item.dataset.action]?.();
     });
@@ -81,7 +83,7 @@ export function createAppMenu({ bus, getTexts }) {
     menu.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       e.preventDefault();
-      const items = [...menu.querySelectorAll(".app-menu-item")];
+      const items = [...menu.querySelectorAll(".app-menu-item:not(:disabled)")];
       const i = items.indexOf(document.activeElement);
       const next = e.key === "ArrowDown" ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
       items[next].focus();

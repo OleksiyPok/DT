@@ -90,6 +90,7 @@
           <button type="button" class="menu-app-btn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" title="Menu" aria-label="Menu">
             <svg aria-hidden="true"><use href="#i-dots" /></svg>
           </button>
+          <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
           <div class="app-menu hidden" id="appMenu" role="menu">
             <button type="button" class="app-menu-item" role="menuitem" data-action="help">
               <span id="menuHelpText">Information</span>
@@ -99,6 +100,10 @@
             </button>
             <button type="button" class="app-menu-item" role="menuitem" data-action="about">
               <span id="menuAboutText">About</span>
+            </button>
+            <div class="app-menu-sep" role="separator"></div>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="share" disabled>
+              <span id="menuShareText">Share translation</span>
             </button>
           </div>
         </div>
