@@ -3,6 +3,12 @@
   --lang-select-w: 160px;
 }
 
+/* Name of the author: a link (e-mail) that looks like the plain text */
+.author-link {
+  text-decoration: none;
+  color: inherit;
+}
+
 /* ---------- Top row: help, settings, theme mode ---------- */
 .setting-row {
   display: flex;
