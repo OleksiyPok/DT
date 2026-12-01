@@ -8,6 +8,7 @@
     "menuBtnTitle": "Menu",
     "aboutLabel": "About",
     "shareLabel": "Share translation",
+    "shareCopyBtn": "Copy",
     "shareCopied": "Copied. You can paste it into a message.",
     "shareCopiedText": "Copied the text (it is too long for a link).",
     "aboutAuthorLabel": "Author",

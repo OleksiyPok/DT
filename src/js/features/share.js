@@ -90,27 +90,85 @@ export function createShare({ bus, ui, store }) {
     }
   }
 
+  // Own window: used where the browser has no system "Share" window
+  const byId = (id) => document.getElementById(id);
+  const dialog = byId("shareModal");
+  let message = ""; // text + link: what the "Copy" button copies
+
+  const isDialogOpen = () => !!dialog && !dialog.classList.contains("hidden");
+  const closeDialog = () => dialog?.classList.add("hidden");
+
+  function openDialog(text, link) {
+    const enc = encodeURIComponent;
+    message = link ? `${text}\n${link}` : text;
+    byId("sharePreview").textContent = message;
+    // Telegram needs the "url" part; without a link the text goes there
+    byId("shareTelegram").href = `https://t.me/share/url?url=${enc(link || text)}${link ? `&text=${enc(text)}` : ""}`;
+    byId("shareWhatsapp").href = `https://wa.me/?text=${enc(message)}`;
+    byId("shareViber").href = `viber://forward?text=${enc(message)}`;
+    byId("shareEmail").href = `mailto:?subject=${enc(text.split("\n")[0].slice(0, 100))}&body=${enc(message)}`;
+    updateTexts(ui.getTexts());
+    dialog.classList.remove("hidden");
+    byId("shareTelegram").focus({ preventScroll: true });
+  }
+
+  function initDialog() {
+    if (!dialog) return;
+    byId("shareCloseBtn").addEventListener("click", closeDialog);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isDialogOpen()) closeDialog();
+    });
+    byId("shareList").addEventListener("click", (e) => {
+      if (e.target.closest(".share-item:not(#shareCopy)")) setTimeout(closeDialog, 0);
+    });
+    byId("shareCopy").addEventListener("click", async () => {
+      if (!navigator.clipboard) return ui.showAlert("clipboardUnsupported");
+      if (await copy(message)) {
+        closeDialog();
+        showToast(ui.getTexts().shareCopied);
+      } else ui.showAlert("clipboardCopyFailed");
+    });
+  }
+
+  function updateTexts(t) {
+    const set = (id, v) => {
+      if (byId(id) && v) byId(id).textContent = v;
+    };
+    set("shareTitle", t.shareLabel);
+    set("shareCopy", t.shareCopyBtn);
+    const close = byId("shareCloseBtn");
+    if (close && t.closeBtnTitle) {
+      close.title = t.closeBtnTitle;
+      close.setAttribute("aria-label", t.closeBtnTitle);
+    }
+  }
+
   async function run() {
     if (!current) return;
-    const texts = ui.getTexts();
     const text = buildText(current);
     const link = buildLink(current, location.href);
-    const canShare = typeof navigator.share === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
-    if (canShare) {
+    // 1. The system "Share" window (phones, and also Windows, macOS, Chrome, Edge, Safari)
+    if (typeof navigator.share === "function") {
+      const data = link ? { text, url: link } : { text };
       try {
-        await navigator.share(link ? { text, url: link } : { text });
-        return;
+        if (!navigator.canShare || navigator.canShare(data)) {
+          await navigator.share(data);
+          return;
+        }
       } catch (err) {
-        if (err && err.name === "AbortError") return; // the user closed the sheet
+        if (err && err.name === "AbortError") return; // the user closed the window
       }
     }
-    if (!navigator.clipboard) {
-      ui.showAlert("clipboardUnsupported");
-      return;
-    }
+    // 2. Own window with the messengers
+    if (dialog) return openDialog(text, link);
+    // 3. Only copy
+    if (!navigator.clipboard) return ui.showAlert("clipboardUnsupported");
     const ok = await copy(link ? `${text}\n${link}` : text);
-    if (ok) showToast(link ? texts.shareCopied : texts.shareCopiedText);
+    if (ok) showToast(ui.getTexts().shareCopied);
     else ui.showAlert("clipboardCopyFailed");
   }
 
@@ -143,5 +201,6 @@ export function createShare({ bus, ui, store }) {
   bus.on(EventTypes.TRANSLATION_CHANGED, setCurrent);
   window.addEventListener("hashchange", applyFromLocation);
 
-  return { run, applyFromLocation };
+  initDialog();
+  return { run, applyFromLocation, updateTexts };
 }

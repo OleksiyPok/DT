@@ -8,6 +8,7 @@
     "menuBtnTitle": "Меню",
     "aboutLabel": "О программе",
     "shareLabel": "Поделиться переводом",
+    "shareCopyBtn": "Копировать",
     "shareCopied": "Скопировано. Можно вставить в сообщение.",
     "shareCopiedText": "Текст скопирован (он слишком длинный для ссылки).",
     "aboutAuthorLabel": "Автор",

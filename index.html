@@ -340,6 +340,25 @@
       </div>
     </div>
 
+    <div id="shareModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="shareTitle" data-app="DT">Share translation</h2>
+          <button type="button" id="shareCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body share-body">
+          <pre class="share-preview" id="sharePreview"></pre>
+          <div class="share-list" id="shareList">
+            <a class="share-item" id="shareTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="share-item" id="shareWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="share-item" id="shareViber">Viber</a>
+            <a class="share-item" id="shareEmail">Email</a>
+            <button type="button" class="share-item" id="shareCopy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="settingsAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="app-modal-content">
         <div class="app-modal-header">
