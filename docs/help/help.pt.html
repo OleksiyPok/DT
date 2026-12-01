@@ -1,7 +1,7 @@
 <div class="help-content" lang="pt" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Finalidade do programa</h2>
-    <p>O Dual Translator traduz o texto digitado para <b>dois idiomas</b> ao mesmo tempo. Você digita o texto uma só vez (escrevendo, colando ou ditando) e o programa mostra duas traduções lado a lado. Cada resultado pode ser copiado ou ouvido.</p>
+    <p>O Dual Translator traduz o texto digitado para <b>um ou dois idiomas</b> ao mesmo tempo. Você digita o texto uma só vez (escrevendo, colando ou ditando) e o programa mostra as traduções uma abaixo da outra (lado a lado em telas largas). Cada resultado pode ser copiado ou ouvido.</p>
     <p>Para as combinações de idiomas que você usa com frequência, existem as <b>predefinições</b>: cada uma memoriza três idiomas (o de origem e dois de destino) e um conjunto de botões visíveis. Você alterna entre elas com um toque.</p>
     <p>A interface está disponível em 13 idiomas: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Limpar</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): apaga o texto de origem e as duas traduções.
       </li>
-      <li value="10"><b>Tradução automática</b>: com a caixa marcada, a tradução aparece sozinha assim que você digita o texto ou muda um idioma.</li>
-      <li value="11">
+      <li value="10"><b>Tradução automática</b>: com a caixa marcada, a tradução aparece sozinha um instante depois que você para de digitar (a pausa é definida nas configurações) ou quando muda um idioma.</li>
+      <li value="11">Botão <b>Traduzir</b>: traduz na hora. Só fica visível enquanto a tradução automática está desativada. No computador, a tecla <kbd>Enter</kbd> faz o mesmo (<kbd>Shift</kbd>+<kbd>Enter</kbd> inicia uma nova linha).</li>
+      <li value="12">
         <b>Idioma de destino 1</b> e sua tradução. Os botões <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> e <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> copiam e reproduzem a tradução.
       </li>
-      <li value="12"><b>Idioma de destino 2</b> e a segunda tradução, com os mesmos botões.</li>
+      <li value="13"><b>Idioma de destino 2</b> e a segunda tradução, com os mesmos botões.</li>
+      <li value="14"><b>Número de idiomas de tradução</b>: a faixa à esquerda das traduções. Toque nela para alternar entre uma e duas traduções. A escolha vale para todas as predefinições; cada uma mantém seu segundo idioma, que volta quando você mostra novamente a segunda tradução. Com uma só tradução, a segunda solicitação não é enviada.</li>
+      <li value="15"><b>Limpar</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): um botão adicional na parte inferior da tela. Fica oculto quando o texto é limpo ao ativar o microfone (veja «Configurações»).</li>
+      <li value="16"><b>Microfone</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): um botão grande adicional para ditar, prático para usar com uma mão.</li>
+      <li value="17"><b>Traduzir</b>: um botão adicional, visível apenas enquanto a tradução automática está desativada.</li>
     </ol>
+    <p class="help-note">Os três botões adicionais de baixo (15–17) só aparecem se «Botão de microfone adicional» estiver ativado nas configurações.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Como usar</h2>
     <ol class="help-steps">
-      <li>Escolha o <b>idioma de origem</b> e os dois <b>idiomas de destino</b>, ou toque no botão da predefinição desejada.</li>
+      <li>Escolha o <b>idioma de origem</b> e os <b>idiomas de destino</b>, ou toque no botão da predefinição desejada.</li>
       <li>
         Digite o texto, cole-o com <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> ou dite-o com o microfone <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Se a <b>Tradução automática</b> estiver ativada, as duas traduções aparecem sozinhas. Se estiver desativada, toque no botão <b>Traduzir</b>.</li>
+      <li>Se a <b>Tradução automática</b> estiver ativada, as traduções aparecem sozinhas após uma breve pausa. Se estiver desativada, toque no botão <b>Traduzir</b>.</li>
       <li>
         Copie uma tradução com <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> ou ouça-a com <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Bloco de origem com a Tradução automática desativada: o botão «Traduzir» está visível" loading="lazy" />
-      <figcaption>Tradução automática desativada: o botão «Traduzir» aparece</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Caixa «Tradução automática»</b>: desmarque-a para traduzir apenas com o botão.</li>
-      <li value="2"><b>Botão «Traduzir»</b>: visível apenas enquanto a Tradução automática estiver desativada.</li>
     </ol>
 
     <p class="help-note">A tradução é feita por um serviço online, por isso é necessária conexão com a internet. Serviços gratuitos podem ter um limite diário de volume de texto.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Predefinições</h2>
-    <p>Uma predefinição memoriza três idiomas (o de origem e dois de destino) e um conjunto de botões visíveis. Ao tocar num botão de predefinição na tela principal, seus idiomas e botões são carregados na hora. Por padrão há três predefinições disponíveis, e é possível ativar até seis.</p>
+    <p>Uma predefinição memoriza três idiomas (o de origem e dois de destino) e um conjunto de botões visíveis. Ao tocar num botão de predefinição na tela principal, seus idiomas e botões são carregados na hora. Por padrão há duas predefinições ativadas, e é possível ativar até seis.</p>
     <p>Se você mudar os idiomas diretamente na tela principal, é uma escolha temporária: a predefinição salva permanece como estava. Para que essas mudanças sejam lembradas na predefinição ativa, ative nas configurações <b>«Memorizar idiomas da tela principal»</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Ela é composta por blocos; ao rolar, você passa de um bloco para outro, e uma fração no canto mostra o número do bloco atual sobre o total de blocos. A alteração é aplicada imediatamente.
     </p>
 
-    <h3>Predefinições</h3>
+    <h3>Predefinições e idiomas de tradução</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Configurações: número de predefinições" loading="lazy" />
-      <figcaption>Predefinições</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Configurações: número de predefinições e idiomas de tradução" loading="lazy" />
+      <figcaption>Predefinições e idiomas de tradução</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Quantidade</b>: quantos botões de predefinição são mostrados na tela principal, de 1 a 6.</li>
+      <li value="2"><b>Idiomas de tradução</b>: 1 ou 2 traduções. É o mesmo seletor da faixa na tela principal (veja «Tela principal»).</li>
     </ol>
 
     <h3>Idiomas</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Desmarque uma caixa e o botão some da tela principal para essa predefinição. Assim você deixa apenas o que precisa. Cada predefinição tem o seu próprio conjunto de botões.</p>
 
-    <h3>Microfone</h3>
+    <h3>Atraso da tradução automática e microfone</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Configurações: botão de microfone adicional e limpeza ao ditar" loading="lazy" />
-      <figcaption>Microfone</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Configurações: atraso da tradução automática, botões adicionais e limpeza ao ditar" loading="lazy" />
+      <figcaption>Atraso da tradução automática e microfone</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Botão de microfone adicional</b>: mostra grandes botões «Limpar» e «Microfone» na parte inferior da tela principal.</li>
-      <li value="2"><b>Limpar o texto ao ativar o microfone</b>: o campo de entrada é esvaziado antes de cada ditado.</li>
+      <li value="1"><b>Atraso da tradução automática (segundos)</b>: quanto o programa espera após a sua última tecla antes de traduzir sozinho: de 1 a 10 segundos. Um atraso curto é mais rápido; um mais longo dá tempo de terminar a frase e poupa o limite diário do serviço. Não tem efeito com a tradução automática desativada.</li>
+      <li value="2"><b>Botão de microfone adicional</b>: mostra os grandes botões «Limpar», «Microfone» e «Traduzir» na parte inferior da tela principal.</li>
+      <li value="3"><b>Limpar o texto ao ativar o microfone</b>: o campo de entrada é esvaziado antes de cada ditado.</li>
     </ol>
 
     <h3>Interface, tema e modo</h3>

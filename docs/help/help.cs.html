@@ -1,7 +1,7 @@
 <div class="help-content" lang="cs" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Účel programu</h2>
-    <p>Dual Translator překládá zadaný text najednou do <b>dvou jazyků</b>. Text zadáte jednou (napíšete, vložíte nebo nadiktujete) a program ukáže dva překlady vedle sebe. Každý výsledek můžete zkopírovat nebo si ho poslechnout.</p>
+    <p>Dual Translator překládá zadaný text najednou do <b>jednoho nebo dvou jazyků</b>. Text zadáte jednou (napíšete, vložíte nebo nadiktujete) a program ukáže překlady pod sebou (na široké obrazovce vedle sebe). Každý výsledek můžete zkopírovat nebo si ho poslechnout.</p>
     <p>Pro často používané kombinace jazyků existují <b>konfigurace</b>: každá si pamatuje tři jazyky (zdrojový a dva cílové) a sadu viditelných tlačítek. Mezi konfiguracemi přepínáte jedním klepnutím.</p>
     <p>Rozhraní je dostupné ve 13 jazycích: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Vymazat</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): smaže zdrojový text i oba překlady.
       </li>
-      <li value="10"><b>Automatický překlad</b>: když je políčko zaškrtnuté, překlad se objeví sám, jakmile zadáte text nebo změníte jazyk.</li>
-      <li value="11">
+      <li value="10"><b>Automatický překlad</b>: když je políčko zaškrtnuté, překlad se objeví sám chvíli poté, co přestanete psát (prodleva se nastavuje v nastavení), nebo když změníte jazyk.</li>
+      <li value="11">Tlačítko <b>Přeložit</b>: přeloží ihned. Je vidět, jen když je automatický překlad vypnutý. Na počítači dělá totéž klávesa <kbd>Enter</kbd> (<kbd>Shift</kbd>+<kbd>Enter</kbd> začne nový řádek).</li>
+      <li value="12">
         <b>Cílový jazyk 1</b> a jeho překlad. Tlačítka <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> a <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> překlad kopírují a přehrávají.
       </li>
-      <li value="12"><b>Cílový jazyk 2</b> a druhý překlad se stejnými tlačítky.</li>
+      <li value="13"><b>Cílový jazyk 2</b> a druhý překlad se stejnými tlačítky.</li>
+      <li value="14"><b>Počet jazyků překladu</b>: proužek vlevo od překladů. Stisknutím přepínáte mezi jedním a dvěma překlady. Volba je společná pro všechny konfigurace; každá si ponechává svůj druhý jazyk, který se vrátí, když druhý překlad znovu zobrazíte. Při jednom překladu se druhý požadavek neodesílá.</li>
+      <li value="15"><b>Vymazat</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): další tlačítko ve spodní části obrazovky. Je skryté, když se text maže po zapnutí mikrofonu (viz „Nastavení“).</li>
+      <li value="16"><b>Mikrofon</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): další velké tlačítko pro diktování, praktické při ovládání jednou rukou.</li>
+      <li value="17"><b>Přeložit</b>: další tlačítko, viditelné, jen když je automatický překlad vypnutý.</li>
     </ol>
+    <p class="help-note">Tři další tlačítka dole (15–17) se zobrazují, jen když je v nastavení zapnuto „Další tlačítko mikrofonu“.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Jak program používat</h2>
     <ol class="help-steps">
-      <li>Vyberte <b>zdrojový jazyk</b> a dva <b>cílové jazyky</b> nebo stiskněte tlačítko potřebné konfigurace.</li>
+      <li>Vyberte <b>zdrojový jazyk</b> a <b>cílové jazyky</b> nebo stiskněte tlačítko potřebné konfigurace.</li>
       <li>
         Napište text, vložte ho tlačítkem <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> nebo ho nadiktujte mikrofonem <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Je-li zapnutý <b>Automatický překlad</b>, oba překlady se objeví samy. Je-li vypnutý, stiskněte tlačítko <b>Přeložit</b>.</li>
+      <li>Je-li <b>Automatický překlad</b> zapnutý, překlady se po krátké prodlevě objeví samy. Je-li vypnutý, stiskněte tlačítko <b>Přeložit</b>.</li>
       <li>
         Překlad zkopírujte tlačítkem <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> nebo si ho poslechněte tlačítkem <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Blok zdroje s vypnutým automatickým překladem: je vidět tlačítko „Přeložit“" loading="lazy" />
-      <figcaption>Automatický překlad vypnut: objeví se tlačítko „Přeložit“</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Políčko „Automatický překlad“</b>: zrušte jeho zaškrtnutí, chcete-li překládat jen tlačítkem.</li>
-      <li value="2"><b>Tlačítko „Přeložit“</b>: viditelné jen při vypnutém automatickém překladu.</li>
     </ol>
 
     <p class="help-note">Překlad provádí online služba, proto je nutné připojení k internetu. Bezplatné služby mohou mít denní limit objemu textu.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Konfigurace</h2>
-    <p>Konfigurace si pamatuje tři jazyky (zdrojový a dva cílové) a sadu viditelných tlačítek. Stisknutí tlačítka konfigurace na hlavní obrazovce okamžitě načte její jazyky a tlačítka. Ve výchozím stavu jsou k dispozici tři konfigurace, zapnout lze až šest.</p>
+    <p>Konfigurace si pamatuje tři jazyky (zdrojový a dva cílové) a sadu viditelných tlačítek. Stisknutí tlačítka konfigurace na hlavní obrazovce okamžitě načte její jazyky a tlačítka. Ve výchozím stavu jsou zapnuté dvě konfigurace, zapnout lze až šest.</p>
     <p>Pokud změníte jazyky přímo na hlavní obrazovce, jde o dočasnou volbu: uložená konfigurace zůstane beze změny. Aby se takové změny pamatovaly v aktivní konfiguraci, zapněte v nastavení <b>„Pamatovat jazyky z hlavní obrazovky“</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Skládá se z bloků; posouváním přecházíte z bloku do bloku a zlomek v rohu ukazuje číslo aktuálního bloku a celkový počet bloků. Změna se použije okamžitě.
     </p>
 
-    <h3>Konfigurace</h3>
+    <h3>Konfigurace a jazyky překladu</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Nastavení: počet konfigurací" loading="lazy" />
-      <figcaption>Konfigurace</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Nastavení: počet konfigurací a jazyků překladu" loading="lazy" />
+      <figcaption>Konfigurace a jazyky překladu</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Počet</b>: kolik tlačítek konfigurací se zobrazí na hlavní obrazovce, od 1 do 6.</li>
+      <li value="2"><b>Jazyky překladu</b>: 1 nebo 2 překlady. Stejný přepínač jako proužek na hlavní obrazovce (viz „Hlavní obrazovka“).</li>
     </ol>
 
     <h3>Jazyky</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Zrušte zaškrtnutí a tlačítko z hlavní obrazovky pro tuto konfiguraci zmizí. Tak si můžete nechat jen to, co potřebujete. Každá konfigurace má vlastní sadu tlačítek.</p>
 
-    <h3>Mikrofon</h3>
+    <h3>Prodleva automatického překladu a mikrofon</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Nastavení: další tlačítko mikrofonu a mazání při diktování" loading="lazy" />
-      <figcaption>Mikrofon</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Nastavení: prodleva automatického překladu, další tlačítka a mazání při diktování" loading="lazy" />
+      <figcaption>Prodleva automatického překladu a mikrofon</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Další tlačítko mikrofonu</b>: ve spodní části hlavní obrazovky zobrazí velká tlačítka „Vymazat“ a „Mikrofon“.</li>
-      <li value="2"><b>Vymazat text po zapnutí mikrofonu</b>: vstupní pole se před každým diktováním vymaže.</li>
+      <li value="1"><b>Prodleva automatického překladu (sekundy)</b>: jak dlouho program po posledním stisku klávesy čeká, než sám přeloží: od 1 do 10 sekund. Krátká prodleva je rychlejší, delší vám dá čas dopsat větu a šetří denní limit služby. Nemá vliv, když je automatický překlad vypnutý.</li>
+      <li value="2"><b>Další tlačítko mikrofonu</b>: ve spodní části hlavní obrazovky zobrazí velká tlačítka „Vymazat“, „Mikrofon“ a „Přeložit“.</li>
+      <li value="3"><b>Vymazat text po zapnutí mikrofonu</b>: vstupní pole se před každým diktováním vymaže.</li>
     </ol>
 
     <h3>Rozhraní, téma a režim</h3>

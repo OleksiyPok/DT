@@ -1,7 +1,7 @@
 <div class="help-content" lang="es" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Finalidad del programa</h2>
-    <p>Dual Translator traduce el texto introducido a <b>dos idiomas</b> a la vez. Usted introduce el texto una sola vez (lo escribe, lo pega o lo dicta) y el programa muestra dos traducciones una junto a otra. Cada resultado se puede copiar o escuchar.</p>
+    <p>Dual Translator traduce el texto introducido a <b>uno o dos idiomas</b> a la vez. Usted introduce el texto una sola vez (lo escribe, lo pega o lo dicta) y el programa muestra las traducciones una debajo de otra (una junto a otra en pantallas anchas). Cada resultado se puede copiar o escuchar.</p>
     <p>Para las combinaciones de idiomas que usa con frecuencia hay <b>configuraciones</b>: cada una guarda tres idiomas (el de origen y dos de destino) y un conjunto de botones visibles. Cambia entre ellas con un toque.</p>
     <p>La interfaz está disponible en 13 idiomas: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Borrar</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): elimina el texto de origen y las dos traducciones.
       </li>
-      <li value="10"><b>Traducción automática</b>: con la casilla marcada, la traducción aparece sola en cuanto introduce texto o cambia un idioma.</li>
-      <li value="11">
+      <li value="10"><b>Traducción automática</b>: con la casilla marcada, la traducción aparece sola un momento después de que deja de escribir (la pausa se define en los ajustes) o cuando cambia un idioma.</li>
+      <li value="11">Botón <b>Traducir</b>: traduce al instante. Solo se ve mientras la traducción automática está desactivada. En un ordenador, la tecla <kbd>Enter</kbd> hace lo mismo (<kbd>Shift</kbd>+<kbd>Enter</kbd> empieza una línea nueva).</li>
+      <li value="12">
         <b>Idioma de destino 1</b> y su traducción. Los botones <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> y <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> copian y reproducen la traducción.
       </li>
-      <li value="12"><b>Idioma de destino 2</b> y la segunda traducción, con los mismos botones.</li>
+      <li value="13"><b>Idioma de destino 2</b> y la segunda traducción, con los mismos botones.</li>
+      <li value="14"><b>Número de idiomas de traducción</b>: la franja a la izquierda de las traducciones. Púlsela para alternar entre una y dos traducciones. La elección es común a todas las configuraciones; cada una conserva su segundo idioma, que vuelve cuando muestra de nuevo la segunda traducción. Con una sola traducción no se envía la segunda solicitud.</li>
+      <li value="15"><b>Borrar</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): un botón adicional en la parte inferior de la pantalla. Se oculta cuando el texto se borra al iniciar el micrófono (véase «Ajustes»).</li>
+      <li value="16"><b>Micrófono</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): un botón grande adicional para dictar, cómodo para usar con una mano.</li>
+      <li value="17"><b>Traducir</b>: un botón adicional, visible solo mientras la traducción automática está desactivada.</li>
     </ol>
+    <p class="help-note">Los tres botones adicionales de abajo (15–17) solo se muestran si «Botón adicional de micrófono» está activado en los ajustes.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Cómo se usa</h2>
     <ol class="help-steps">
-      <li>Elija el <b>idioma de origen</b> y los dos <b>idiomas de destino</b>, o pulse el botón de la configuración que necesite.</li>
+      <li>Elija el <b>idioma de origen</b> y los <b>idiomas de destino</b>, o pulse el botón de la configuración que necesite.</li>
       <li>
         Escriba el texto, péguelo con <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> o dicte con el micrófono <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Si la <b>Traducción automática</b> está activada, las dos traducciones aparecen solas. Si está desactivada, pulse el botón <b>Traducir</b>.</li>
+      <li>Si la <b>Traducción automática</b> está activada, las traducciones aparecen solas tras una breve pausa. Si está desactivada, pulse el botón <b>Traducir</b>.</li>
       <li>
         Copie una traducción con <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> o escúchela con <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Bloque de origen con la Traducción automática desactivada: se ve el botón «Traducir»" loading="lazy" />
-      <figcaption>Traducción automática desactivada: aparece el botón «Traducir»</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Casilla «Traducción automática»</b>: desmárquela para traducir solo con el botón.</li>
-      <li value="2"><b>Botón «Traducir»</b>: solo es visible mientras la Traducción automática está desactivada.</li>
     </ol>
 
     <p class="help-note">La traducción la realiza un servicio en línea, por lo que se necesita conexión a internet. Los servicios gratuitos pueden tener un límite diario de texto.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Configuraciones</h2>
-    <p>Una configuración guarda tres idiomas (el de origen y dos de destino) y un conjunto de botones visibles. Al pulsar un botón de configuración en la pantalla principal se cargan al instante sus idiomas y botones. De forma predeterminada hay tres configuraciones disponibles y se pueden activar hasta seis.</p>
+    <p>Una configuración guarda tres idiomas (el de origen y dos de destino) y un conjunto de botones visibles. Al pulsar un botón de configuración en la pantalla principal se cargan al instante sus idiomas y botones. De forma predeterminada hay dos configuraciones activadas y se pueden activar hasta seis.</p>
     <p>Si cambia los idiomas directamente en la pantalla principal, es una elección temporal: la configuración guardada no cambia. Para que esos cambios se recuerden en la configuración activa, active en los ajustes <b>«Recordar los idiomas de la pantalla principal»</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Consta de bloques; al desplazarse pasa de un bloque a otro, y una fracción en la esquina muestra el número del bloque actual sobre el total de bloques. Los cambios se aplican al instante.
     </p>
 
-    <h3>Configuraciones</h3>
+    <h3>Configuraciones e idiomas de traducción</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Ajustes: número de configuraciones" loading="lazy" />
-      <figcaption>Configuraciones</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Ajustes: número de configuraciones e idiomas de traducción" loading="lazy" />
+      <figcaption>Configuraciones e idiomas de traducción</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Cantidad</b>: cuántos botones de configuración se muestran en la pantalla principal, de 1 a 6.</li>
+      <li value="2"><b>Idiomas de traducción</b>: 1 o 2 traducciones. Es el mismo selector que la franja de la pantalla principal (véase «Pantalla principal»).</li>
     </ol>
 
     <h3>Idiomas</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Desmarque una casilla y el botón desaparecerá de la pantalla principal para esa configuración. Así deja solo lo que necesita. Cada configuración tiene su propio conjunto de botones.</p>
 
-    <h3>Micrófono</h3>
+    <h3>Retraso de la traducción automática y micrófono</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Ajustes: botón adicional de micrófono y borrado al dictar" loading="lazy" />
-      <figcaption>Micrófono</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Ajustes: retraso de la traducción automática, botones adicionales y borrado al dictar" loading="lazy" />
+      <figcaption>Retraso de la traducción automática y micrófono</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Botón adicional de micrófono</b>: muestra grandes botones «Borrar» y «Micrófono» en la parte inferior de la pantalla principal.</li>
-      <li value="2"><b>Borrar el texto al iniciar el micrófono</b>: el campo de entrada se vacía antes de cada dictado.</li>
+      <li value="1"><b>Retraso de la traducción automática (segundos)</b>: cuánto espera el programa después de su última pulsación antes de traducir por sí solo: de 1 a 10 segundos. Un retraso corto es más rápido; uno más largo le da tiempo a terminar la frase y ahorra el límite diario del servicio. No tiene efecto con la traducción automática desactivada.</li>
+      <li value="2"><b>Botón adicional de micrófono</b>: muestra los grandes botones «Borrar», «Micrófono» y «Traducir» en la parte inferior de la pantalla principal.</li>
+      <li value="3"><b>Borrar el texto al iniciar el micrófono</b>: el campo de entrada se vacía antes de cada dictado.</li>
     </ol>
 
     <h3>Interfaz, tema y modo</h3>

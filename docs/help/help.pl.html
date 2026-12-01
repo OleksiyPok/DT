@@ -1,7 +1,7 @@
 <div class="help-content" lang="pl" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Przeznaczenie programu</h2>
-    <p>Dual Translator tłumaczy wprowadzony tekst jednocześnie na <b>dwa języki</b>. Tekst wprowadzasz raz (wpisujesz, wklejasz lub dyktujesz), a program pokazuje dwa tłumaczenia obok siebie. Każdy wynik można skopiować lub odsłuchać.</p>
+    <p>Dual Translator tłumaczy wprowadzony tekst jednocześnie na <b>jeden lub dwa języki</b>. Tekst wprowadzasz raz (wpisujesz, wklejasz lub dyktujesz), a program pokazuje tłumaczenia jedno pod drugim (na szerokim ekranie obok siebie). Każdy wynik można skopiować lub odsłuchać.</p>
     <p>Dla często używanych zestawów języków przygotowano <b>konfiguracje</b>: każda zapamiętuje trzy języki (źródłowy i dwa docelowe) oraz zestaw widocznych przycisków. Przełączasz je jednym dotknięciem.</p>
     <p>Interfejs jest dostępny w 13 językach: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Wyczyść</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): usuwa tekst źródłowy i oba tłumaczenia.
       </li>
-      <li value="10"><b>Automatyczne tłumaczenie</b>: gdy pole jest zaznaczone, tłumaczenie pojawia się samo, gdy tylko wprowadzisz tekst lub zmienisz język.</li>
-      <li value="11">
+      <li value="10"><b>Automatyczne tłumaczenie</b>: gdy pole jest zaznaczone, tłumaczenie pojawia się samo chwilę po tym, jak przestaniesz pisać (przerwę ustawia się w ustawieniach), lub gdy zmienisz język.</li>
+      <li value="11">Przycisk <b>Tłumacz</b>: tłumaczy od razu. Jest widoczny tylko wtedy, gdy automatyczne tłumaczenie jest wyłączone. Na komputerze to samo robi klawisz <kbd>Enter</kbd> (<kbd>Shift</kbd>+<kbd>Enter</kbd> zaczyna nowy wiersz).</li>
+      <li value="12">
         <b>Język docelowy 1</b> i jego tłumaczenie. Przyciski <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> i <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> kopiują i odtwarzają tłumaczenie.
       </li>
-      <li value="12"><b>Język docelowy 2</b> i drugie tłumaczenie z takimi samymi przyciskami.</li>
+      <li value="13"><b>Język docelowy 2</b> i drugie tłumaczenie z takimi samymi przyciskami.</li>
+      <li value="14"><b>Liczba języków tłumaczenia</b>: pasek po lewej stronie tłumaczeń. Naciśnij go, aby przełączać między jednym a dwoma tłumaczeniami. Wybór jest wspólny dla wszystkich konfiguracji; każda zachowuje swój drugi język, który wraca po ponownym pokazaniu drugiego tłumaczenia. Przy jednym tłumaczeniu drugie zapytanie nie jest wysyłane.</li>
+      <li value="15"><b>Wyczyść</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): dodatkowy przycisk u dołu ekranu. Jest ukryty, gdy tekst jest czyszczony po włączeniu mikrofonu (zob. „Ustawienia”).</li>
+      <li value="16"><b>Mikrofon</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): dodatkowy duży przycisk do dyktowania, wygodny przy obsłudze jedną ręką.</li>
+      <li value="17"><b>Tłumacz</b>: dodatkowy przycisk, widoczny tylko wtedy, gdy automatyczne tłumaczenie jest wyłączone.</li>
     </ol>
+    <p class="help-note">Trzy dodatkowe przyciski na dole (15–17) są pokazywane tylko wtedy, gdy w ustawieniach włączony jest „Dodatkowy przycisk mikrofonu”.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Jak korzystać</h2>
     <ol class="help-steps">
-      <li>Wybierz <b>język źródłowy</b> i dwa <b>języki docelowe</b> albo naciśnij przycisk potrzebnej konfiguracji.</li>
+      <li>Wybierz <b>język źródłowy</b> i <b>języki docelowe</b> albo naciśnij przycisk potrzebnej konfiguracji.</li>
       <li>
         Wpisz tekst, wklej go przyciskiem <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> albo podyktuj mikrofonem <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Jeśli <b>Automatyczne tłumaczenie</b> jest włączone, oba tłumaczenia pojawiają się same. Jeśli jest wyłączone, naciśnij przycisk <b>Tłumacz</b>.</li>
+      <li>Jeśli <b>Automatyczne tłumaczenie</b> jest włączone, tłumaczenia pojawią się same po krótkiej przerwie. Jeśli jest wyłączone, naciśnij przycisk <b>Tłumacz</b>.</li>
       <li>
         Skopiuj tłumaczenie przyciskiem <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> albo odsłuchaj je przyciskiem <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Blok źródła z wyłączonym automatycznym tłumaczeniem: widoczny jest przycisk „Tłumacz”" loading="lazy" />
-      <figcaption>Automatyczne tłumaczenie wyłączone: pojawia się przycisk „Tłumacz”</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Pole „Automatyczne tłumaczenie”</b>: odznacz je, aby tłumaczyć tylko przyciskiem.</li>
-      <li value="2"><b>Przycisk „Tłumacz”</b>: widoczny tylko wtedy, gdy automatyczne tłumaczenie jest wyłączone.</li>
     </ol>
 
     <p class="help-note">Tłumaczenie wykonuje usługa internetowa, więc wymagane jest połączenie z internetem. Usługi bezpłatne mogą mieć dzienny limit ilości tekstu.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Konfiguracje</h2>
-    <p>Konfiguracja zapamiętuje trzy języki (źródłowy i dwa docelowe) oraz zestaw widocznych przycisków. Naciśnięcie przycisku konfiguracji na ekranie głównym od razu wczytuje jej języki i przyciski. Domyślnie dostępne są trzy konfiguracje, można włączyć do sześciu.</p>
+    <p>Konfiguracja zapamiętuje trzy języki (źródłowy i dwa docelowe) oraz zestaw widocznych przycisków. Naciśnięcie przycisku konfiguracji na ekranie głównym od razu wczytuje jej języki i przyciski. Domyślnie włączone są dwie konfiguracje, można włączyć do sześciu.</p>
     <p>Jeśli zmienisz języki bezpośrednio na ekranie głównym, jest to wybór tymczasowy: zapisana konfiguracja pozostaje bez zmian. Aby takie zmiany zapamiętywały się w aktywnej konfiguracji, włącz w ustawieniach <b>„Zapamiętuj języki z ekranu głównego”</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Składa się z bloków; przewijanie przenosi z bloku do bloku, a ułamek w rogu pokazuje numer bieżącego bloku i łączną liczbę bloków. Zmiana jest stosowana od razu.
     </p>
 
-    <h3>Konfiguracje</h3>
+    <h3>Konfiguracje i języki tłumaczenia</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Ustawienia: liczba konfiguracji" loading="lazy" />
-      <figcaption>Konfiguracje</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Ustawienia: liczba konfiguracji i języków tłumaczenia" loading="lazy" />
+      <figcaption>Konfiguracje i języki tłumaczenia</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Liczba</b>: ile przycisków konfiguracji pokazać na ekranie głównym, od 1 do 6.</li>
+      <li value="2"><b>Języki tłumaczenia</b>: 1 lub 2 tłumaczenia. Ten sam przełącznik co pasek na ekranie głównym (zob. „Ekran główny”).</li>
     </ol>
 
     <h3>Języki</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Odznacz pole, a przycisk zniknie z ekranu głównego dla tej konfiguracji. W ten sposób możesz zostawić tylko to, czego potrzebujesz. Każda konfiguracja ma własny zestaw przycisków.</p>
 
-    <h3>Mikrofon</h3>
+    <h3>Opóźnienie automatycznego tłumaczenia i mikrofon</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Ustawienia: dodatkowy przycisk mikrofonu i czyszczenie przy dyktowaniu" loading="lazy" />
-      <figcaption>Mikrofon</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Ustawienia: opóźnienie automatycznego tłumaczenia, dodatkowe przyciski i czyszczenie przy dyktowaniu" loading="lazy" />
+      <figcaption>Opóźnienie automatycznego tłumaczenia i mikrofon</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Dodatkowy przycisk mikrofonu</b>: pokazuje duże przyciski „Wyczyść” i „Mikrofon” u dołu ekranu głównego.</li>
-      <li value="2"><b>Wyczyść tekst po włączeniu mikrofonu</b>: pole wprowadzania jest czyszczone przed każdym dyktowaniem.</li>
+      <li value="1"><b>Opóźnienie automatycznego tłumaczenia (sekundy)</b>: jak długo program czeka od ostatniego naciśnięcia klawisza, zanim sam przetłumaczy: od 1 do 10 sekund. Krótkie opóźnienie jest szybsze, dłuższe daje czas na dokończenie zdania i oszczędza dzienny limit usługi. Nie działa, gdy automatyczne tłumaczenie jest wyłączone.</li>
+      <li value="2"><b>Dodatkowy przycisk mikrofonu</b>: pokazuje duże przyciski „Wyczyść”, „Mikrofon” i „Tłumacz” u dołu ekranu głównego.</li>
+      <li value="3"><b>Wyczyść tekst po włączeniu mikrofonu</b>: pole wprowadzania jest czyszczone przed każdym dyktowaniem.</li>
     </ol>
 
     <h3>Interfejs, motyw i tryb</h3>

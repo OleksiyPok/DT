@@ -1,7 +1,7 @@
 <div class="help-content" lang="tr" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Programın amacı</h2>
-    <p>Dual Translator, girilen metni aynı anda <b>iki dile</b> çevirir. Metni bir kez girersiniz (yazarak, yapıştırarak veya dikte ederek), program da iki çeviriyi yan yana gösterir. Her sonucu kopyalayabilir veya dinleyebilirsiniz.</p>
+    <p>Dual Translator, girilen metni aynı anda <b>bir veya iki dile</b> çevirir. Metni bir kez girersiniz (yazarak, yapıştırarak veya dikte ederek), program da çevirileri alt alta gösterir (geniş ekranda yan yana). Her sonucu kopyalayabilir veya dinleyebilirsiniz.</p>
     <p>Sık kullandığınız dil çiftleri için <b>yapılandırmalar</b> vardır: her biri üç dili (kaynak dil ve iki hedef dil) ve görünen düğmeler kümesini hatırlar. Aralarında tek dokunuşla geçiş yaparsınız.</p>
     <p>Arayüz 13 dilde kullanılabilir: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Temizle</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): kaynak metni ve her iki çeviriyi siler.
       </li>
-      <li value="10"><b>Otomatik çeviri</b>: kutu işaretliyken, metin girer girmez veya bir dili değiştirir değiştirmez çeviri kendiliğinden görünür.</li>
-      <li value="11">
+      <li value="10"><b>Otomatik çeviri</b>: kutu işaretliyken, yazmayı bıraktıktan kısa süre sonra (bekleme süresi ayarlardan belirlenir) veya bir dili değiştirdiğinizde çeviri kendiliğinden görünür.</li>
+      <li value="11"><b>Çevir</b> düğmesi: hemen çevirir. Yalnızca Otomatik çeviri kapalıyken görünür. Bilgisayarda <kbd>Enter</kbd> tuşu da aynı işi yapar (<kbd>Shift</kbd>+<kbd>Enter</kbd> yeni satır açar).</li>
+      <li value="12">
         <b>Hedef Dil 1</b> ve çevirisi. <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> ve <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> düğmeleri çeviriyi kopyalar ve oynatır.
       </li>
-      <li value="12"><b>Hedef Dil 2</b> ve aynı düğmelere sahip ikinci çeviri.</li>
+      <li value="13"><b>Hedef Dil 2</b> ve aynı düğmelere sahip ikinci çeviri.</li>
+      <li value="14"><b>Çeviri dili sayısı</b>: çevirilerin solundaki şerit. Bir ve iki çeviri arasında geçiş yapmak için basın. Seçim tüm yapılandırmalar için ortaktır; her yapılandırma kendi ikinci dilini korur ve ikinci çeviriyi yeniden gösterdiğinizde bu dil geri gelir. Tek çeviride ikinci istek gönderilmez.</li>
+      <li value="15"><b>Temizle</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): ekranın alt kısmında ek bir düğme. Metin mikrofon açıldığında temizleniyorsa gizlenir (bkz. “Ayarlar”).</li>
+      <li value="16"><b>Mikrofon</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): dikte için büyük bir ek düğme; tek elle kullanımda kullanışlıdır.</li>
+      <li value="17"><b>Çevir</b>: ek bir düğme; yalnızca Otomatik çeviri kapalıyken görünür.</li>
     </ol>
+    <p class="help-note">Alttaki üç ek düğme (15–17) yalnızca ayarlarda “Ek mikrofon düğmesi” açıksa gösterilir.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Nasıl kullanılır</h2>
     <ol class="help-steps">
-      <li><b>Kaynak dili</b> ve iki <b>hedef dili</b> seçin veya istediğiniz yapılandırmanın düğmesine basın.</li>
+      <li><b>Kaynak dili</b> ve <b>hedef dilleri</b> seçin veya istediğiniz yapılandırmanın düğmesine basın.</li>
       <li>
         Metni yazın, <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> ile yapıştırın veya <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg> mikrofonuyla dikte edin.
       </li>
-      <li><b>Otomatik çeviri</b> açıksa iki çeviri kendiliğinden görünür. Kapalıysa <b>Çevir</b> düğmesine basın.</li>
+      <li><b>Otomatik çeviri</b> açıksa çeviriler kısa bir beklemeden sonra kendiliğinden görünür. Kapalıysa <b>Çevir</b> düğmesine basın.</li>
       <li>
         Bir çeviriyi <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> ile kopyalayın veya <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> ile dinleyin.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Otomatik çeviri kapalıyken kaynak bloğu: “Çevir” düğmesi görünür" loading="lazy" />
-      <figcaption>Otomatik çeviri kapalı: “Çevir” düğmesi görünür</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>“Otomatik çeviri” kutusu</b>: yalnızca düğmeyle çevirmek için işareti kaldırın.</li>
-      <li value="2"><b>“Çevir” düğmesi</b>: yalnızca Otomatik çeviri kapalıyken görünür.</li>
     </ol>
 
     <p class="help-note">Çeviriyi çevrimiçi bir hizmet yapar, bu nedenle internet bağlantısı gerekir. Ücretsiz hizmetlerin günlük metin miktarı sınırı olabilir.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Yapılandırmalar</h2>
-    <p>Bir yapılandırma üç dili (kaynak dil ve iki hedef dil) ve görünen düğmeler kümesini hatırlar. Ana ekranda bir yapılandırma düğmesine basmak onun dillerini ve düğmelerini hemen yükler. Varsayılan olarak üç yapılandırma kullanılabilir; altıya kadar etkinleştirilebilir.</p>
+    <p>Bir yapılandırma üç dili (kaynak dil ve iki hedef dil) ve görünen düğmeler kümesini hatırlar. Ana ekranda bir yapılandırma düğmesine basmak onun dillerini ve düğmelerini hemen yükler. Varsayılan olarak iki yapılandırma etkindir; altıya kadar etkinleştirilebilir.</p>
     <p>Dilleri doğrudan ana ekranda değiştirirseniz bu geçici bir seçimdir: kayıtlı yapılandırma olduğu gibi kalır. Bu değişikliklerin etkin yapılandırmada hatırlanması için ayarlarda <b>“Ana ekrandaki dilleri kaydet”</b> seçeneğini açın.</p>
   </section>
 
@@ -110,13 +107,14 @@
       düğmesiyle açılır. Bloklardan oluşur; kaydırdıkça bir bloktan diğerine geçersiniz ve köşedeki kesir, geçerli bloğun numarasını toplam blok sayısının üzerinde gösterir. Yapılan değişiklik hemen uygulanır.
     </p>
 
-    <h3>Yapılandırmalar</h3>
+    <h3>Yapılandırmalar ve çeviri dilleri</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Ayarlar: yapılandırma sayısı" loading="lazy" />
-      <figcaption>Yapılandırmalar</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Ayarlar: yapılandırma ve çeviri dili sayısı" loading="lazy" />
+      <figcaption>Yapılandırmalar ve çeviri dilleri</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Sayı</b>: ana ekranda kaç yapılandırma düğmesinin gösterileceği, 1 ile 6 arasında.</li>
+      <li value="2"><b>Çeviri dilleri</b>: 1 veya 2 çeviri. Ana ekrandaki şeritle aynı anahtardır (bkz. “Ana ekran”).</li>
     </ol>
 
     <h3>Diller</h3>
@@ -145,14 +143,15 @@
     </ol>
     <p>Bir kutunun işaretini kaldırırsanız düğme o yapılandırma için ana ekrandan kaybolur. Böylece yalnızca ihtiyacınız olanı bırakırsınız. Her yapılandırmanın kendi düğme kümesi vardır.</p>
 
-    <h3>Mikrofon</h3>
+    <h3>Otomatik çeviri gecikmesi ve mikrofon</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Ayarlar: ek mikrofon düğmesi ve dikte sırasında temizleme" loading="lazy" />
-      <figcaption>Mikrofon</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Ayarlar: otomatik çeviri gecikmesi, ek düğmeler ve dikte sırasında temizleme" loading="lazy" />
+      <figcaption>Otomatik çeviri gecikmesi ve mikrofon</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Ek mikrofon düğmesi</b>: ana ekranın alt kısmında büyük “Temizle” ve “Mikrofon” düğmelerini gösterir.</li>
-      <li value="2"><b>Mikrofon açıldığında metni temizle</b>: giriş alanı her diktenin öncesinde boşaltılır.</li>
+      <li value="1"><b>Otomatik çeviri gecikmesi (saniye)</b>: programın son tuş vuruşunuzdan sonra kendiliğinden çevirmeden önce ne kadar bekleyeceği: 1 ile 10 saniye arası. Kısa gecikme daha hızlıdır; uzun gecikme cümleyi bitirmeniz için zaman tanır ve hizmetin günlük sınırını korur. Otomatik çeviri kapalıyken etkisi yoktur.</li>
+      <li value="2"><b>Ek mikrofon düğmesi</b>: ana ekranın alt kısmında büyük “Temizle”, “Mikrofon” ve “Çevir” düğmelerini gösterir.</li>
+      <li value="3"><b>Mikrofon açıldığında metni temizle</b>: giriş alanı her diktenin öncesinde boşaltılır.</li>
     </ol>
 
     <h3>Arayüz, tema ve mod</h3>

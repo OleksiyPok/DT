@@ -1,7 +1,7 @@
 <div class="help-content" lang="it" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Scopo del programma</h2>
-    <p>Dual Translator traduce il testo inserito contemporaneamente in <b>due lingue</b>. Si inserisce il testo una sola volta (digitandolo, incollandolo o dettandolo) e il programma mostra due traduzioni affiancate. Ogni risultato può essere copiato o ascoltato.</p>
+    <p>Dual Translator traduce il testo inserito contemporaneamente in <b>una o due lingue</b>. Si inserisce il testo una sola volta (digitandolo, incollandolo o dettandolo) e il programma mostra le traduzioni una sotto l’altra (affiancate su uno schermo largo). Ogni risultato può essere copiato o ascoltato.</p>
     <p>Per le combinazioni di lingue usate spesso esistono le <b>configurazioni</b>: ognuna memorizza tre lingue (quella di origine e due di destinazione) e un insieme di pulsanti visibili. Si passa dall’una all’altra con un tocco.</p>
     <p>L’interfaccia è disponibile in 13 lingue: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Cancella</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): elimina il testo di origine e le due traduzioni.
       </li>
-      <li value="10"><b>Traduzione automatica</b>: con la casella selezionata, la traduzione compare da sola non appena si inserisce del testo o si cambia lingua.</li>
-      <li value="11">
+      <li value="10"><b>Traduzione automatica</b>: con la casella selezionata, la traduzione compare da sola poco dopo che si smette di scrivere (la pausa si imposta nelle impostazioni) o quando si cambia lingua.</li>
+      <li value="11">Pulsante <b>Traduci</b>: traduce subito. È visibile solo quando la traduzione automatica è disattivata. Su un computer il tasto <kbd>Enter</kbd> fa la stessa cosa (<kbd>Shift</kbd>+<kbd>Enter</kbd> va a capo).</li>
+      <li value="12">
         <b>Lingua di destinazione 1</b> e la sua traduzione. I pulsanti <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> e <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> copiano e riproducono la traduzione.
       </li>
-      <li value="12"><b>Lingua di destinazione 2</b> e la seconda traduzione, con gli stessi pulsanti.</li>
+      <li value="13"><b>Lingua di destinazione 2</b> e la seconda traduzione, con gli stessi pulsanti.</li>
+      <li value="14"><b>Numero di lingue di traduzione</b>: la striscia a sinistra delle traduzioni. Premerla per passare da una a due traduzioni. La scelta è comune a tutte le configurazioni; ciascuna conserva la propria seconda lingua, che ritorna quando si mostra di nuovo la seconda traduzione. Con una sola traduzione la seconda richiesta non viene inviata.</li>
+      <li value="15"><b>Cancella</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): un pulsante aggiuntivo nella parte inferiore dello schermo. È nascosto quando il testo viene cancellato all’avvio del microfono (vedere «Impostazioni»).</li>
+      <li value="16"><b>Microfono</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): un grande pulsante aggiuntivo per la dettatura, comodo per l’uso con una mano.</li>
+      <li value="17"><b>Traduci</b>: un pulsante aggiuntivo, visibile solo quando la traduzione automatica è disattivata.</li>
     </ol>
+    <p class="help-note">I tre pulsanti aggiuntivi in basso (15–17) sono mostrati solo se nelle impostazioni è attivo «Pulsante microfono aggiuntivo».</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Come si usa</h2>
     <ol class="help-steps">
-      <li>Scegliere la <b>lingua di origine</b> e le due <b>lingue di destinazione</b>, oppure premere il pulsante della configurazione desiderata.</li>
+      <li>Scegliere la <b>lingua di origine</b> e le <b>lingue di destinazione</b>, oppure premere il pulsante della configurazione desiderata.</li>
       <li>
         Digitare il testo, incollarlo con <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> oppure dettarlo con il microfono <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Se la <b>Traduzione automatica</b> è attiva, le due traduzioni compaiono da sole. Se è disattivata, premere il pulsante <b>Traduci</b>.</li>
+      <li>Se la <b>Traduzione automatica</b> è attiva, le traduzioni compaiono da sole dopo una breve pausa. Se è disattivata, premere il pulsante <b>Traduci</b>.</li>
       <li>
         Copiare una traduzione con <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> oppure ascoltarla con <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Blocco dell’origine con la Traduzione automatica disattivata: è visibile il pulsante «Traduci»" loading="lazy" />
-      <figcaption>Traduzione automatica disattivata: compare il pulsante «Traduci»</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Casella «Traduzione automatica»</b>: deselezionarla per tradurre solo con il pulsante.</li>
-      <li value="2"><b>Pulsante «Traduci»</b>: visibile solo quando la Traduzione automatica è disattivata.</li>
     </ol>
 
     <p class="help-note">La traduzione è eseguita da un servizio online, quindi è necessaria una connessione a internet. I servizi gratuiti possono avere un limite giornaliero sulla quantità di testo.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Configurazioni</h2>
-    <p>Una configurazione memorizza tre lingue (quella di origine e due di destinazione) e un insieme di pulsanti visibili. Premendo un pulsante di configurazione nella schermata principale si caricano subito le sue lingue e i suoi pulsanti. Per impostazione predefinita sono disponibili tre configurazioni; se ne possono attivare fino a sei.</p>
+    <p>Una configurazione memorizza tre lingue (quella di origine e due di destinazione) e un insieme di pulsanti visibili. Premendo un pulsante di configurazione nella schermata principale si caricano subito le sue lingue e i suoi pulsanti. Per impostazione predefinita sono attive due configurazioni; se ne possono attivare fino a sei.</p>
     <p>Se si cambiano le lingue direttamente nella schermata principale, si tratta di una scelta temporanea: la configurazione salvata resta invariata. Perché tali modifiche vengano memorizzate nella configurazione attiva, attivare nelle impostazioni <b>«Memorizza le lingue della schermata principale»</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. È composta da blocchi; scorrendo si passa da un blocco all’altro e una frazione nell’angolo mostra il numero del blocco corrente sul totale dei blocchi. Ogni modifica viene applicata subito.
     </p>
 
-    <h3>Configurazioni</h3>
+    <h3>Configurazioni e lingue di traduzione</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Impostazioni: numero di configurazioni" loading="lazy" />
-      <figcaption>Configurazioni</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Impostazioni: numero di configurazioni e lingue di traduzione" loading="lazy" />
+      <figcaption>Configurazioni e lingue di traduzione</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Numero</b>: quanti pulsanti di configurazione mostrare nella schermata principale, da 1 a 6.</li>
+      <li value="2"><b>Lingue di traduzione</b>: 1 o 2 traduzioni. Lo stesso selettore della striscia nella schermata principale (vedere «Schermata principale»).</li>
     </ol>
 
     <h3>Lingue</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Deselezionando una casella, il pulsante scompare dalla schermata principale per quella configurazione. Così si lascia solo ciò che serve. Ogni configurazione ha il proprio insieme di pulsanti.</p>
 
-    <h3>Microfono</h3>
+    <h3>Ritardo della traduzione automatica e microfono</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Impostazioni: pulsante microfono aggiuntivo e cancellazione durante la dettatura" loading="lazy" />
-      <figcaption>Microfono</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Impostazioni: ritardo della traduzione automatica, pulsanti aggiuntivi e cancellazione durante la dettatura" loading="lazy" />
+      <figcaption>Ritardo della traduzione automatica e microfono</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Pulsante microfono aggiuntivo</b>: mostra grandi pulsanti «Cancella» e «Microfono» nella parte inferiore della schermata principale.</li>
-      <li value="2"><b>Cancella il testo all’avvio del microfono</b>: il campo di inserimento viene svuotato prima di ogni dettatura.</li>
+      <li value="1"><b>Ritardo della traduzione automatica (secondi)</b>: quanto il programma attende dopo l’ultimo tasto premuto prima di tradurre da solo: da 1 a 10 secondi. Un ritardo breve è più veloce, uno più lungo lascia il tempo di finire la frase e risparmia il limite giornaliero del servizio. Non ha effetto quando la traduzione automatica è disattivata.</li>
+      <li value="2"><b>Pulsante microfono aggiuntivo</b>: mostra i grandi pulsanti «Cancella», «Microfono» e «Traduci» nella parte inferiore della schermata principale.</li>
+      <li value="3"><b>Cancella il testo all’avvio del microfono</b>: il campo di inserimento viene svuotato prima di ogni dettatura.</li>
     </ol>
 
     <h3>Interfaccia, tema e modalità</h3>

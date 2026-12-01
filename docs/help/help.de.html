@@ -1,7 +1,7 @@
 <div class="help-content" lang="de" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Zweck des Programms</h2>
-    <p>Dual Translator übersetzt den eingegebenen Text gleichzeitig in <b>zwei Sprachen</b>. Sie geben den Text einmal ein (tippen, einfügen oder diktieren), und das Programm zeigt zwei Übersetzungen nebeneinander. Jedes Ergebnis lässt sich kopieren oder anhören.</p>
+    <p>Dual Translator übersetzt den eingegebenen Text gleichzeitig in <b>eine oder zwei Sprachen</b>. Sie geben den Text einmal ein (tippen, einfügen oder diktieren), und das Programm zeigt die Übersetzungen untereinander (auf breiten Bildschirmen nebeneinander). Jedes Ergebnis lässt sich kopieren oder anhören.</p>
     <p>Für häufig genutzte Sprachkombinationen gibt es <b>Konfigurationen</b>: Jede speichert drei Sprachen (die Ausgangssprache und zwei Zielsprachen) und eine Auswahl sichtbarer Schaltflächen. Zwischen ihnen wechseln Sie mit einem Tipp.</p>
     <p>Die Oberfläche ist in 13 Sprachen verfügbar: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Löschen</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): entfernt den Ausgangstext und beide Übersetzungen.
       </li>
-      <li value="10"><b>Automatische Übersetzung</b>: Ist das Kästchen aktiviert, erscheint die Übersetzung von selbst, sobald Sie Text eingeben oder eine Sprache ändern.</li>
-      <li value="11">
+      <li value="10"><b>Automatische Übersetzung</b>: Ist das Kästchen aktiviert, erscheint die Übersetzung von selbst kurz nachdem Sie aufgehört haben zu tippen (die Pause wird in den Einstellungen festgelegt) oder wenn Sie eine Sprache ändern.</li>
+      <li value="11">Schaltfläche <b>Übersetzen</b>: übersetzt sofort. Sie ist nur sichtbar, solange die automatische Übersetzung ausgeschaltet ist. Am Computer bewirkt die Taste <kbd>Enter</kbd> dasselbe (<kbd>Shift</kbd>+<kbd>Enter</kbd> beginnt eine neue Zeile).</li>
+      <li value="12">
         <b>Zielsprache 1</b> und ihre Übersetzung. Die Schaltflächen <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> und <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> kopieren und spielen die Übersetzung ab.
       </li>
-      <li value="12"><b>Zielsprache 2</b> und die zweite Übersetzung mit denselben Schaltflächen.</li>
+      <li value="13"><b>Zielsprache 2</b> und die zweite Übersetzung mit denselben Schaltflächen.</li>
+      <li value="14"><b>Anzahl der Zielsprachen</b>: der Streifen links neben den Übersetzungen. Drücken Sie darauf, um zwischen einer und zwei Übersetzungen zu wechseln. Die Wahl gilt für alle Konfigurationen; jede Konfiguration behält ihre eigene zweite Sprache, die zurückkehrt, wenn Sie die zweite Übersetzung wieder einblenden. Bei nur einer Übersetzung wird die zweite Anfrage nicht gesendet.</li>
+      <li value="15"><b>Löschen</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): eine zusätzliche Schaltfläche unten auf dem Bildschirm. Sie ist ausgeblendet, wenn der Text beim Start des Mikrofons gelöscht wird (siehe „Einstellungen“).</li>
+      <li value="16"><b>Mikrofon</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): eine zusätzliche große Schaltfläche zum Diktieren, praktisch für die Bedienung mit einer Hand.</li>
+      <li value="17"><b>Übersetzen</b>: eine zusätzliche Schaltfläche, nur sichtbar, solange die automatische Übersetzung ausgeschaltet ist.</li>
     </ol>
+    <p class="help-note">Die drei zusätzlichen Schaltflächen unten (15–17) werden nur angezeigt, wenn in den Einstellungen „Zusätzliche Mikrofon-Schaltfläche“ aktiviert ist.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>So wird es benutzt</h2>
     <ol class="help-steps">
-      <li>Wählen Sie die <b>Ausgangssprache</b> und die beiden <b>Zielsprachen</b> oder drücken Sie die Schaltfläche der gewünschten Konfiguration.</li>
+      <li>Wählen Sie die <b>Ausgangssprache</b> und die <b>Zielsprachen</b> oder drücken Sie die Schaltfläche der gewünschten Konfiguration.</li>
       <li>
         Tippen Sie den Text, fügen Sie ihn mit <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> ein oder diktieren Sie ihn mit dem Mikrofon <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Ist die <b>Automatische Übersetzung</b> eingeschaltet, erscheinen beide Übersetzungen von selbst. Ist sie ausgeschaltet, drücken Sie die Schaltfläche <b>Übersetzen</b>.</li>
+      <li>Ist die <b>Automatische Übersetzung</b> eingeschaltet, erscheinen die Übersetzungen nach einer kurzen Pause von selbst. Ist sie ausgeschaltet, drücken Sie die Schaltfläche <b>Übersetzen</b>.</li>
       <li>
         Kopieren Sie eine Übersetzung mit <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> oder hören Sie sie mit <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> an.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Quellblock bei ausgeschalteter Automatischer Übersetzung: Die Schaltfläche „Übersetzen“ ist sichtbar" loading="lazy" />
-      <figcaption>Automatische Übersetzung aus: die Schaltfläche „Übersetzen“ erscheint</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Kästchen „Automatische Übersetzung“</b>: Deaktivieren Sie es, um nur mit der Schaltfläche zu übersetzen.</li>
-      <li value="2"><b>Schaltfläche „Übersetzen“</b>: nur sichtbar, solange die Automatische Übersetzung ausgeschaltet ist.</li>
     </ol>
 
     <p class="help-note">Die Übersetzung erfolgt über einen Online-Dienst, daher ist eine Internetverbindung erforderlich. Kostenlose Dienste können ein Tageslimit für die Textmenge haben.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Konfigurationen</h2>
-    <p>Eine Konfiguration speichert drei Sprachen (Ausgangssprache und zwei Zielsprachen) und eine Auswahl sichtbarer Schaltflächen. Drücken Sie eine Konfigurationsschaltfläche auf dem Hauptbildschirm, werden ihre Sprachen und Schaltflächen sofort geladen. Standardmäßig sind drei Konfigurationen verfügbar, bis zu sechs können aktiviert werden.</p>
+    <p>Eine Konfiguration speichert drei Sprachen (Ausgangssprache und zwei Zielsprachen) und eine Auswahl sichtbarer Schaltflächen. Drücken Sie eine Konfigurationsschaltfläche auf dem Hauptbildschirm, werden ihre Sprachen und Schaltflächen sofort geladen. Standardmäßig sind zwei Konfigurationen aktiviert, bis zu sechs können aktiviert werden.</p>
     <p>Wenn Sie Sprachen direkt auf dem Hauptbildschirm ändern, ist das eine vorübergehende Auswahl: Die gespeicherte Konfiguration bleibt unverändert. Damit solche Änderungen in der aktiven Konfiguration gespeichert werden, aktivieren Sie in den Einstellungen <b>„Sprachen vom Hauptbildschirm speichern“</b>.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Es besteht aus Blöcken; durch Scrollen gelangen Sie von Block zu Block, und ein Bruch in der Ecke zeigt die Nummer des aktuellen Blocks über der Gesamtzahl der Blöcke. Eine Änderung wird sofort übernommen.
     </p>
 
-    <h3>Konfigurationen</h3>
+    <h3>Konfigurationen und Zielsprachen</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Einstellungen: Anzahl der Konfigurationen" loading="lazy" />
-      <figcaption>Konfigurationen</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Einstellungen: Anzahl der Konfigurationen und Zielsprachen" loading="lazy" />
+      <figcaption>Konfigurationen und Zielsprachen</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Anzahl</b>: wie viele Konfigurationsschaltflächen auf dem Hauptbildschirm angezeigt werden, von 1 bis 6.</li>
+      <li value="2"><b>Zielsprachen</b>: 1 oder 2 Übersetzungen. Derselbe Schalter wie der Streifen auf dem Hauptbildschirm (siehe „Hauptbildschirm“).</li>
     </ol>
 
     <h3>Sprachen</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Deaktivieren Sie ein Kästchen, und die Schaltfläche verschwindet für diese Konfiguration vom Hauptbildschirm. So behalten Sie nur das, was Sie brauchen. Jede Konfiguration hat ihre eigene Auswahl an Schaltflächen.</p>
 
-    <h3>Mikrofon</h3>
+    <h3>Verzögerung der automatischen Übersetzung und Mikrofon</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Einstellungen: zusätzliche Mikrofon-Schaltfläche und Löschen beim Diktieren" loading="lazy" />
-      <figcaption>Mikrofon</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Einstellungen: Verzögerung der automatischen Übersetzung, zusätzliche Schaltflächen und Löschen beim Diktieren" loading="lazy" />
+      <figcaption>Verzögerung der automatischen Übersetzung und Mikrofon</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Zusätzliche Mikrofon-Schaltfläche</b>: zeigt große Schaltflächen „Löschen“ und „Mikrofon“ unten auf dem Hauptbildschirm.</li>
-      <li value="2"><b>Text beim Start des Mikrofons löschen</b>: Das Eingabefeld wird vor jedem Diktat geleert.</li>
+      <li value="1"><b>Verzögerung der automatischen Übersetzung (Sekunden)</b>: wie lange das Programm nach Ihrem letzten Tastendruck wartet, bevor es von selbst übersetzt: von 1 bis 10 Sekunden. Eine kurze Verzögerung ist schneller, eine längere lässt Ihnen Zeit, den Satz zu beenden, und schont das Tageslimit des Dienstes. Sie wirkt nicht, wenn die automatische Übersetzung ausgeschaltet ist.</li>
+      <li value="2"><b>Zusätzliche Mikrofon-Schaltfläche</b>: zeigt die großen Schaltflächen „Löschen“, „Mikrofon“ und „Übersetzen“ unten auf dem Hauptbildschirm.</li>
+      <li value="3"><b>Text beim Start des Mikrofons löschen</b>: Das Eingabefeld wird vor jedem Diktat geleert.</li>
     </ol>
 
     <h3>Oberfläche, Thema und Modus</h3>

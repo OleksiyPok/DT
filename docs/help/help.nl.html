@@ -1,7 +1,7 @@
 <div class="help-content" lang="nl" dir="ltr">
   <section class="help-section" id="help-about">
     <h2>Doel van het programma</h2>
-    <p>Dual Translator vertaalt de ingevoerde tekst tegelijk naar <b>twee talen</b>. U voert de tekst één keer in (typen, plakken of dicteren) en het programma toont twee vertalingen naast elkaar. Elk resultaat kunt u kopiëren of beluisteren.</p>
+    <p>Dual Translator vertaalt de ingevoerde tekst tegelijk naar <b>één of twee talen</b>. U voert de tekst één keer in (typen, plakken of dicteren) en het programma toont de vertalingen onder elkaar (op een breed scherm naast elkaar). Elk resultaat kunt u kopiëren of beluisteren.</p>
     <p>Voor taalcombinaties die u vaak gebruikt zijn er <b>configuraties</b>: elke configuratie onthoudt drie talen (de brontaal en twee doeltalen) en een set zichtbare knoppen. U schakelt ertussen met één tik.</p>
     <p>De interface is beschikbaar in 13 talen: العربية, Čeština, Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Русский, Türkçe, Українська.</p>
   </section>
@@ -42,34 +42,31 @@
       <li value="9">
         <b>Wissen</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): verwijdert de brontekst en beide vertalingen.
       </li>
-      <li value="10"><b>Automatisch vertalen</b>: als het vakje is aangevinkt, verschijnt de vertaling vanzelf zodra u tekst invoert of een taal wijzigt.</li>
-      <li value="11">
+      <li value="10"><b>Automatisch vertalen</b>: als het vakje is aangevinkt, verschijnt de vertaling vanzelf even nadat u bent gestopt met typen (de pauze stelt u in bij de instellingen) of wanneer u een taal wijzigt.</li>
+      <li value="11">Knop <b>Vertaal</b>: vertaalt meteen. Hij is alleen zichtbaar zolang Automatisch vertalen uit staat. Op een computer doet de toets <kbd>Enter</kbd> hetzelfde (<kbd>Shift</kbd>+<kbd>Enter</kbd> begint een nieuwe regel).</li>
+      <li value="12">
         <b>Doeltaal 1</b> en de bijbehorende vertaling. De knoppen <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> en <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg> kopiëren en spelen de vertaling af.
       </li>
-      <li value="12"><b>Doeltaal 2</b> en de tweede vertaling met dezelfde knoppen.</li>
+      <li value="13"><b>Doeltaal 2</b> en de tweede vertaling met dezelfde knoppen.</li>
+      <li value="14"><b>Aantal doeltalen</b>: de strook links van de vertalingen. Druk erop om te wisselen tussen één en twee vertalingen. De keuze geldt voor alle configuraties; elke configuratie bewaart haar eigen tweede taal, die terugkomt wanneer u de tweede vertaling weer toont. Bij één vertaling wordt het tweede verzoek niet verzonden.</li>
+      <li value="15"><b>Wissen</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-clear" /></svg>): een extra knop onderaan het scherm. Hij is verborgen wanneer de tekst bij het starten van de microfoon wordt gewist (zie ‘Instellingen’).</li>
+      <li value="16"><b>Microfoon</b> (<svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>): een extra grote knop om te dicteren, handig bij bediening met één hand.</li>
+      <li value="17"><b>Vertaal</b>: een extra knop, alleen zichtbaar zolang Automatisch vertalen uit staat.</li>
     </ol>
+    <p class="help-note">De drie extra knoppen onderaan (15–17) worden alleen getoond als ‘Extra microfoonknop’ in de instellingen aan staat.</p>
   </section>
 
   <section class="help-section" id="help-use">
     <h2>Hoe gebruikt u het</h2>
     <ol class="help-steps">
-      <li>Kies de <b>brontaal</b> en de twee <b>doeltalen</b>, of druk op de knop van de gewenste configuratie.</li>
+      <li>Kies de <b>brontaal</b> en de <b>doeltalen</b>, of druk op de knop van de gewenste configuratie.</li>
       <li>
         Typ de tekst, plak hem met <svg class="help-ico" aria-hidden="true"><use href="#i-paste" /></svg> of dicteer hem met de microfoon <svg class="help-ico" aria-hidden="true"><use href="#i-mic" /></svg>.
       </li>
-      <li>Als <b>Automatisch vertalen</b> aanstaat, verschijnen beide vertalingen vanzelf. Staat het uit, druk dan op de knop <b>Vertaal</b>.</li>
+      <li>Als <b>Automatisch vertalen</b> aan staat, verschijnen de vertalingen na een korte pauze vanzelf. Staat het uit, druk dan op de knop <b>Vertaal</b>.</li>
       <li>
         Kopieer een vertaling met <svg class="help-ico" aria-hidden="true"><use href="#i-copy" /></svg> of luister ernaar met <svg class="help-ico" aria-hidden="true"><use href="#i-speak" /></svg>.
       </li>
-    </ol>
-
-    <figure class="help-shot" data-shot="main-manual">
-      <img src="docs/help/img/main-manual.png" alt="Bronblok met Automatisch vertalen uit: de knop ‘Vertaal’ is zichtbaar" loading="lazy" />
-      <figcaption>Automatisch vertalen uit: de knop ‘Vertaal’ verschijnt</figcaption>
-    </figure>
-    <ol class="help-legend">
-      <li value="1"><b>Vakje ‘Automatisch vertalen’</b>: vink het uit om alleen met de knop te vertalen.</li>
-      <li value="2"><b>Knop ‘Vertaal’</b>: alleen zichtbaar zolang Automatisch vertalen uitstaat.</li>
     </ol>
 
     <p class="help-note">De vertaling wordt uitgevoerd door een onlinedienst, dus een internetverbinding is nodig. Gratis diensten kunnen een daglimiet voor de hoeveelheid tekst hebben.</p>
@@ -96,7 +93,7 @@
 
   <section class="help-section" id="help-configs">
     <h2>Configuraties</h2>
-    <p>Een configuratie onthoudt drie talen (de brontaal en twee doeltalen) en een set zichtbare knoppen. Als u op het hoofdscherm op een configuratieknop drukt, worden de talen en knoppen direct geladen. Standaard zijn er drie configuraties beschikbaar; er kunnen er maximaal zes worden ingeschakeld.</p>
+    <p>Een configuratie onthoudt drie talen (de brontaal en twee doeltalen) en een set zichtbare knoppen. Als u op het hoofdscherm op een configuratieknop drukt, worden de talen en knoppen direct geladen. Standaard zijn er twee configuraties ingeschakeld; er kunnen er maximaal zes worden ingeschakeld.</p>
     <p>Als u talen rechtstreeks op het hoofdscherm wijzigt, is dat een tijdelijke keuze: de opgeslagen configuratie blijft ongewijzigd. Wilt u dat zulke wijzigingen in de actieve configuratie worden onthouden, schakel dan in de instellingen <b>‘Talen van het hoofdscherm onthouden’</b> in.</p>
   </section>
 
@@ -109,13 +106,14 @@
       >. Het bestaat uit blokken; door te scrollen gaat u van blok naar blok en een breuk in de hoek toont het nummer van het huidige blok boven het totale aantal blokken. Een wijziging wordt direct toegepast.
     </p>
 
-    <h3>Configuraties</h3>
+    <h3>Configuraties en doeltalen</h3>
     <figure class="help-shot" data-shot="settings-configs">
-      <img src="docs/help/img/settings-configs.png" alt="Instellingen: aantal configuraties" loading="lazy" />
-      <figcaption>Configuraties</figcaption>
+      <img src="docs/help/img/settings-configs.png" alt="Instellingen: aantal configuraties en doeltalen" loading="lazy" />
+      <figcaption>Configuraties en doeltalen</figcaption>
     </figure>
     <ol class="help-legend">
       <li value="1"><b>Aantal</b>: hoeveel configuratieknoppen op het hoofdscherm worden getoond, van 1 tot 6.</li>
+      <li value="2"><b>Doeltalen</b>: 1 of 2 vertalingen. Dezelfde schakelaar als de strook op het hoofdscherm (zie ‘Hoofdscherm’).</li>
     </ol>
 
     <h3>Talen</h3>
@@ -144,14 +142,15 @@
     </ol>
     <p>Vink een vakje uit en de knop verdwijnt voor die configuratie van het hoofdscherm. Zo houdt u alleen over wat u nodig hebt. Elke configuratie heeft een eigen set knoppen.</p>
 
-    <h3>Microfoon</h3>
+    <h3>Vertraging automatisch vertalen en microfoon</h3>
     <figure class="help-shot" data-shot="settings-microphone">
-      <img src="docs/help/img/settings-microphone.png" alt="Instellingen: extra microfoonknop en wissen bij dicteren" loading="lazy" />
-      <figcaption>Microfoon</figcaption>
+      <img src="docs/help/img/settings-microphone.png" alt="Instellingen: vertraging automatisch vertalen, extra knoppen en wissen bij dicteren" loading="lazy" />
+      <figcaption>Vertraging automatisch vertalen en microfoon</figcaption>
     </figure>
     <ol class="help-legend">
-      <li value="1"><b>Extra microfoonknop</b>: toont grote knoppen ‘Wissen’ en ‘Microfoon’ onderaan het hoofdscherm.</li>
-      <li value="2"><b>Tekst wissen bij het starten van de microfoon</b>: het invoerveld wordt voor elke dictaatsessie leeggemaakt.</li>
+      <li value="1"><b>Vertraging automatisch vertalen (seconden)</b>: hoe lang het programma na uw laatste toetsaanslag wacht voordat het zelf vertaalt: van 1 tot 10 seconden. Een korte vertraging is sneller, een langere geeft u tijd om de zin af te maken en spaart de daglimiet van de dienst. Werkt niet wanneer Automatisch vertalen uit staat.</li>
+      <li value="2"><b>Extra microfoonknop</b>: toont de grote knoppen ‘Wissen’, ‘Microfoon’ en ‘Vertaal’ onderaan het hoofdscherm.</li>
+      <li value="3"><b>Tekst wissen bij het starten van de microfoon</b>: het invoerveld wordt voor elke dictaatsessie leeggemaakt.</li>
     </ol>
 
     <h3>Interface, thema en modus</h3>
