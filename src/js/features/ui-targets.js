@@ -1,4 +1,4 @@
-// Number of target languages (1 or 2): the strip left of the translation blocks on the main screen
+// Number of target languages (1 or 2): the line left of the translation blocks on the main screen
 // and the switch in the settings window. The value is common to all configurations; the second
 // language of every configuration is kept while its block is hidden.
 import { EventTypes } from "../core/event-types.js";
@@ -9,7 +9,7 @@ export function createUiTargets(ctx) {
 
   const saveFromUI = () => bus.emit(EventTypes.SETTINGS_APPLY_TO_UI, { saveFromUI: true });
 
-  // Shows the current value everywhere: the strip, the second block, the settings
+  // Shows the current value everywhere: the line, the second block, the settings
   function apply() {
     const n = view.targetCount;
     const two = n === 2;
@@ -32,7 +32,7 @@ export function createUiTargets(ctx) {
     updateMainSnap();
   }
 
-  // The strip shows the current state; the title says what it is and how many languages are used
+  // The line shows the current state; the title says what it is and how many languages are used
   function updateTexts(t) {
     const label = t.targetCountLabel || "Target languages";
     const title = `${label}: ${view.targetCount}`;
@@ -41,6 +41,25 @@ export function createUiTargets(ctx) {
       E.targetCountBtn.setAttribute("aria-label", title);
     }
     if (E.labelTargetCount) E.labelTargetCount.textContent = label;
+  }
+
+  // Phone: every half circle of the line stands at the middle of its translation block, also
+  // after the height of a block has changed (the wide layout ignores this, see responsive.css)
+  function placeMarks() {
+    const button = E.targetCountBtn;
+    if (!button) return;
+    const top = button.getBoundingClientRect().top;
+    const blocks = button.parentElement.querySelectorAll(".targets-blocks .section-block");
+    button.querySelectorAll(".tc-mark").forEach((mark, i) => {
+      const box = blocks[i]?.getBoundingClientRect();
+      if (box?.height) mark.style.setProperty("--tc-y", `${box.top - top + box.height / 2}px`);
+    });
+  }
+
+  function watchBlocks() {
+    if (!window.ResizeObserver) return;
+    const observer = new ResizeObserver(placeMarks);
+    E.targetCountBtn?.parentElement.querySelectorAll(".targets-blocks .section-block").forEach((block) => observer.observe(block));
   }
 
   function set(n) {
@@ -57,7 +76,8 @@ export function createUiTargets(ctx) {
   }
 
   function bind() {
-    // The strip switches to the other state: 2 -> 1 -> 2
+    watchBlocks();
+    // The line switches to the other state: 2 -> 1 -> 2
     E.targetCountBtn?.addEventListener("click", () => set(view.targetCount === 2 ? 1 : 2));
     E.targetCountSeg?.addEventListener("click", (e) => {
       const opt = e.target.closest?.(".target-count-opt");

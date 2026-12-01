@@ -156,7 +156,7 @@
   border-radius: 15px;
   box-shadow: 0 4px 12px var(--shadow-light);
 }
-/* Translations: a narrow strip on the left (number of target languages) and the blocks */
+/* Translations: the switch of the number of target languages on the left and the blocks */
 .section-block-targets-wrapper {
   display: flex;
   flex-direction: row;
@@ -177,25 +177,32 @@
   margin-top: 0;
 }
 
-/* The strip is as high as the visible blocks (one or two). Its mark shows the current state:
-   one or two rectangles of the same size, stacked like the blocks on a phone,
-   side by side like the blocks on a tablet. Pressing it switches to the other state. */
+/* The switch of the number of target languages: a thin line as high as the visible blocks with
+   one or two small half circles that point to the blocks. Pressing it switches the number.
+   The colour is that of the frames of the blocks. */
 .target-count-btn {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 24px;
-  width: 24px;
-  max-width: 24px;
+  flex: 0 0 14px;
+  width: 14px;
+  max-width: 14px;
   min-height: 52px;
   padding: 0;
-  color: var(--text-color);
-  /* The frame has the same colour as the frames of the blocks */
-  border-color: var(--border-color);
-  border-radius: 6px;
+  color: var(--border-color);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-/* A bigger touch area than the strip itself (it does not reach the blocks) */
+/* The line; the button around it is the touch area, a bit wider than what is seen */
+.target-count-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: currentColor;
+}
 .target-count-btn::before {
   content: "";
   position: absolute;
@@ -204,49 +211,31 @@
   left: -8px;
   right: -4px;
 }
-.tc-icon {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+/* A half circle. On a phone it stands at the middle of its block (--tc-y is set by ui-targets.js) */
+.tc-mark {
+  position: absolute;
+  top: var(--tc-y, 50%);
+  left: 4px;
+  width: 7px;
+  height: 14px;
+  margin-top: -7px;
+  border: 1px solid currentColor;
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
 }
-.tc-rect {
-  display: block;
-  width: 14px;
-  height: 8px;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-}
-.target-count-btn[data-count="1"] .tc-rect-2 {
+.target-count-btn[data-count="1"] .tc-mark-2 {
   display: none;
 }
 .target-count-btn:active {
   color: var(--icon-active-color, var(--primary-active));
 }
-/* No hover and no focus highlight: the strip only changes when it is pressed */
+/* No hover and no focus highlight: the line only changes when it is pressed */
 .target-count-btn:hover {
-  color: var(--text-color);
-  background: var(--primary-bg);
-  border-color: var(--border-color);
+  color: var(--border-color);
+  background: transparent;
+  border: 0;
 }
 .target-count-btn:focus,
 .target-count-btn:focus-visible {
   outline: none;
-}
-/* Chevron at the bottom of the strip: down = the second language can be opened (one is shown),
-   up = it can be closed (two are shown) */
-.tc-chevron {
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.target-count-btn[data-count="2"] .tc-chevron {
-  transform: rotate(180deg);
 }

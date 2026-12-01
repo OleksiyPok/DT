@@ -8,7 +8,7 @@
     max-width: var(--max-content-width);
   }
 
-  /* Translation blocks side by side; the mark of the strip turns the same way */
+  /* Translation blocks side by side */
   .targets-blocks {
     flex-direction: row;
   }
@@ -18,22 +18,17 @@
     min-width: 0;
   }
 
-  .tc-icon {
-    flex-direction: row;
+  /* The blocks stand side by side: the half circles are together at the middle of the line */
+  .tc-mark {
+    top: 50%;
   }
 
-  .tc-rect {
-    width: 7px;
-    height: 14px;
+  .target-count-btn[data-count="2"] .tc-mark {
+    top: calc(50% - 9px);
   }
 
-  /* The chevron turns the same way: right = open the second block, left = close it */
-  .target-count-btn[data-count="1"] .tc-chevron {
-    transform: rotate(-90deg);
-  }
-
-  .target-count-btn[data-count="2"] .tc-chevron {
-    transform: rotate(90deg);
+  .target-count-btn[data-count="2"] .tc-mark-2 {
+    top: calc(50% + 9px);
   }
 
   .translate-control-row {
