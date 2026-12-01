@@ -1,6 +1,7 @@
 /* Order matters: later files override earlier ones. themes.css goes last. */
 @import url("base.css");
 @import url("main-screen.css");
+@import url("app-menu.css");
 @import url("settings-window.css");
 @import url("text-fields.css");
 @import url("developer.css");

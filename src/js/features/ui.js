@@ -3,6 +3,7 @@ import { PRESET_LANG_FIELDS } from "../core/config.js";
 import { EventTypes } from "../core/event-types.js";
 import { clampCount } from "../core/presets.js";
 import { copyTextOf, pasteFromClipboard } from "./clipboard.js";
+import { createAppMenu } from "./app-menu.js";
 import { createHelp } from "./help.js";
 import { closeLiveLists } from "./live-select.js";
 import { createModalHistory, createModals } from "./modals.js";
@@ -27,6 +28,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     targets.updateTexts(texts);
     selects.updateLangNames(lang);
     mirrors.sync();
+    appMenu.updateTexts(texts);
   };
   const { elements, view } = ctx;
 
@@ -39,13 +41,15 @@ export function createUI({ bus, store, config, langLoader, utils }) {
   const presets = createUiPresets(ctx, buttons);
   const targets = createUiTargets(ctx);
   const settingsWindow = createModals({ elements, mirrors });
+  const appMenu = createAppMenu({ bus, getTexts: (lang) => langLoader.getTexts(lang) });
   theme.renderThemeSelectOptions();
   buttons.renderOptions();
   selects.renderPresetLanguageOptions();
 
   const modalHistory = createModalHistory({
-    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen(),
+    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen(),
     closeAll: () => {
+      appMenu.closeAbout();
       help.closeHelpModal();
       closeLiveLists();
       settingsWindow.closeSettingsModal();
@@ -315,6 +319,14 @@ export function createUI({ bus, store, config, langLoader, utils }) {
       settingsWindow.closeSettingsModal();
       modalHistory.closed();
     });
+    bus.on(EventTypes.UI_ABOUT_MODAL_OPEN, () => {
+      appMenu.openAbout();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_CLOSE, () => {
+      appMenu.closeAbout();
+      modalHistory.closed();
+    });
   }
 
   function init() {
@@ -324,6 +336,7 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     bindTranslation();
     bindTextButtons();
     bindWindows();
+    appMenu.init();
     bindEventSubscriptions();
   }
 
@@ -338,6 +351,9 @@ export function createUI({ bus, store, config, langLoader, utils }) {
     setDeveloperVisibility,
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
+    isAboutModalOpen: appMenu.isAboutOpen,
+    isMenuOpen: appMenu.isMenuOpen,
+    closeMenu: appMenu.closeMenu,
     init,
   };
 }

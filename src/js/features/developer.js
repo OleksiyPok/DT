@@ -19,6 +19,7 @@ export function createDeveloper({ bus, ui }) {
   function showTemporarily() {
     bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
     bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
+    bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
     showPanel(true);
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => showPanel(savedMode), TEMPORARY_VISIBLE_MS);
