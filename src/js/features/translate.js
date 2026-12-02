@@ -38,7 +38,8 @@ export function createTranslate({ bus, ui }) {
   }
 
   async function translateText() {
-    const text = E.sourceText.value.trim();
+    const raw = E.sourceText.value;
+    const text = raw.trim();
     if (!text) {
       clearTranslations();
       return;
@@ -69,6 +70,7 @@ export function createTranslate({ bus, ui }) {
       bus.emit(EventTypes.TRANSLATION_CHANGED, {
         sourceLang: src,
         source: text,
+        sourceRaw: raw, // exactly as typed, so the recipient sees the same field
         targets: [t1, t2].slice(0, count),
         results: [result1, result2].slice(0, count),
       });

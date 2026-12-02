@@ -18,6 +18,11 @@ export function buildText(snap) {
   return [snap.source, ...results.map((r) => `→ ${r}`)].join("\n");
 }
 
+// The whole message: the address is first, then the text
+export function buildMessage(text, link) {
+  return link ? `${link}\n${text}` : text;
+}
+
 // The link with the translation in its fragment; null if it cannot be built
 export function buildLink(snap, baseHref) {
   if (!/^https?:/i.test(baseHref)) return null;
@@ -26,10 +31,10 @@ export function buildLink(snap, baseHref) {
   p.set("s", snap.sourceLang);
   p.set("t1", snap.targets[0]);
   if (snap.targets[1]) p.set("t2", snap.targets[1]);
-  p.set("q", snap.source);
+  p.set("q", snap.sourceRaw ?? snap.source);
   p.set("r1", snap.results[0] || "");
   if (snap.targets[1]) p.set("r2", snap.results[1] || "");
-  const link = `${baseHref.split("#")[0]}#${p.toString()}`;
+  const link = `${baseHref.split("#")[0]}#${p.toString().replace(/\+/g, "%20")}`; // %20, not "+": a plain space code survives every messenger
   return link.length <= MAX_LINK ? link : null;
 }
 
@@ -49,13 +54,14 @@ export function parseHash(hash) {
   const q = p.get("q");
   const r1 = p.get("r1");
   if (!LANG_CODES.includes(s) || !LANG_CODES.includes(t1) || (t2 && !LANG_CODES.includes(t2))) return null;
-  if (!q || r1 === null || q.length > MAX_TEXT || r1.length > MAX_TEXT) return null;
+  if (!q || !q.trim() || r1 === null || q.length > MAX_TEXT || r1.length > MAX_TEXT) return null;
   const r2 = t2 ? p.get("r2") || "" : "";
   if (r2.length > MAX_TEXT) return null;
   return {
     sourceLang: s,
     targets: t2 ? [t1, t2] : [t1],
-    source: q,
+    source: q.trim(),
+    sourceRaw: q,
     results: t2 ? [r1, r2] : [r1],
   };
 }
@@ -100,7 +106,7 @@ export function createShare({ bus, ui, store }) {
 
   function openDialog(text, link) {
     const enc = encodeURIComponent;
-    message = link ? `${text}\n${link}` : text;
+    message = buildMessage(text, link);
     byId("sharePreview").textContent = message;
     // Telegram needs the "url" part; without a link the text goes there
     byId("shareTelegram").href = `https://t.me/share/url?url=${enc(link || text)}${link ? `&text=${enc(text)}` : ""}`;
@@ -153,7 +159,8 @@ export function createShare({ bus, ui, store }) {
 
     // 1. The system "Share" window (phones, and also Windows, macOS, Chrome, Edge, Safari)
     if (typeof navigator.share === "function") {
-      const data = link ? { text, url: link } : { text };
+      // Everything goes into "text", so the address stays first (apps put "url" after "text" or drop it)
+      const data = { text: buildMessage(text, link) };
       try {
         if (!navigator.canShare || navigator.canShare(data)) {
           await navigator.share(data);
@@ -167,7 +174,7 @@ export function createShare({ bus, ui, store }) {
     if (dialog) return openDialog(text, link);
     // 3. Only copy
     if (!navigator.clipboard) return ui.showAlert("clipboardUnsupported");
-    const ok = await copy(link ? `${text}\n${link}` : text);
+    const ok = await copy(buildMessage(text, link));
     if (ok) showToast(ui.getTexts().shareCopied);
     else ui.showAlert("clipboardCopyFailed");
   }
@@ -183,7 +190,7 @@ export function createShare({ bus, ui, store }) {
       targetLang2: share.targets[1] || store.getSettings().targetLang2,
       targetCount,
     });
-    E.sourceText.value = share.source;
+    E.sourceText.value = share.sourceRaw;
     E.translatedText1.value = share.results[0];
     E.translatedText2.value = targetCount === 2 ? share.results[1] : "";
     setCurrent({ ...share });
