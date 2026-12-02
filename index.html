@@ -90,6 +90,7 @@
           <button type="button" class="menu-app-btn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" title="Menu" aria-label="Menu">
             <svg aria-hidden="true"><use href="#i-dots" /></svg>
           </button>
+          <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
           <div class="app-menu hidden" id="appMenu" role="menu">
             <button type="button" class="app-menu-item" role="menuitem" data-action="help">
               <span id="menuHelpText">Information</span>
@@ -99,6 +100,10 @@
             </button>
             <button type="button" class="app-menu-item" role="menuitem" data-action="about">
               <span id="menuAboutText">About</span>
+            </button>
+            <div class="app-menu-sep" role="separator"></div>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="share" disabled>
+              <span id="menuShareText">Share translation</span>
             </button>
           </div>
         </div>
@@ -331,6 +336,25 @@
           <p class="about-author">
             <a class="about-link" href="https://www.linkedin.com/in/oleksii-pokormiakho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="shareModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="shareTitle" data-app="DT">Share translation</h2>
+          <button type="button" id="shareCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body share-body">
+          <pre class="share-preview" id="sharePreview"></pre>
+          <div class="share-list" id="shareList">
+            <a class="share-item" id="shareTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="share-item" id="shareWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="share-item" id="shareViber">Viber</a>
+            <a class="share-item" id="shareEmail">Email</a>
+            <button type="button" class="share-item" id="shareCopy">Copy</button>
+          </div>
         </div>
       </div>
     </div>

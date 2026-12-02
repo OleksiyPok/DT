@@ -136,3 +136,105 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.app-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border-color);
+}
+.app-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .app-menu-item:disabled:hover {
+    background: transparent;
+  }
+}
+
+/* Short message at the bottom ("Copied") */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 100000;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  font-size: 15px;
+  color: var(--text-color);
+  text-align: center;
+  background: var(--background-color);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px var(--shadow-medium);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast.hidden {
+  display: none;
+}
+
+/* "Share translation" window */
+#shareModal.app-modal {
+  align-items: center;
+}
+#shareModal .app-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  height: auto;
+  max-width: 92vw;
+  max-height: 90vh;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.share-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+}
+.share-preview {
+  max-height: 120px;
+  padding: 8px 10px;
+  margin: 0;
+  overflow: auto;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-item {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-color);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.share-item:active,
+.share-item:focus-visible {
+  background: var(--surface-hover);
+}
+@media (hover: hover) {
+  .share-item:hover {
+    background: var(--surface-hover);
+  }
+}

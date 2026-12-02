@@ -21,6 +21,9 @@ export const EventTypes = Object.freeze({
   TRANSLATE_IF_AUTO: "translate:ifAuto",
   TRANSLATE_CLEAR: "translate:clear",
   SOURCE_CLEAR: "source:clear",
+  TRANSLATION_CHANGED: "translate:changed",
+
+  SHARE_RUN: "share:run",
 
   SPEECH_SPEAK: "speech:speak",
   MIC_TOGGLE: "speech:micToggle",

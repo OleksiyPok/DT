@@ -26,6 +26,7 @@ export function createTranslate({ bus, ui }) {
   function clearTranslations() {
     lastRequest++;
     setLoadingState(false);
+    bus.emit(EventTypes.TRANSLATION_CHANGED, null);
     E.translatedText1.value = "";
     E.translatedText2.value = "";
   }
@@ -37,7 +38,8 @@ export function createTranslate({ bus, ui }) {
   }
 
   async function translateText() {
-    const text = E.sourceText.value.trim();
+    const raw = E.sourceText.value;
+    const text = raw.trim();
     if (!text) {
       clearTranslations();
       return;
@@ -53,6 +55,7 @@ export function createTranslate({ bus, ui }) {
     const request = ++lastRequest;
 
     setLoadingState(true);
+    bus.emit(EventTypes.TRANSLATION_CHANGED, null);
     E.translatedText1.value = "...";
     E.translatedText2.value = two ? "..." : "";
 
@@ -62,12 +65,22 @@ export function createTranslate({ bus, ui }) {
       E.translatedText1.value = result1;
       // The switch may have been changed while the request was running
       E.translatedText2.value = ui.getTargetCount() === 2 ? result2 : "";
+      // What can be shared: the source text with exactly the translations that are shown
+      const count = ui.getTargetCount();
+      bus.emit(EventTypes.TRANSLATION_CHANGED, {
+        sourceLang: src,
+        source: text,
+        sourceRaw: raw, // exactly as typed, so the recipient sees the same field
+        targets: [t1, t2].slice(0, count),
+        results: [result1, result2].slice(0, count),
+      });
     } catch (err) {
       console.error("Translation failed:", err);
       if (request !== lastRequest) return;
       const message = `${ui.getTexts().translationError} (${service.name})`;
       E.translatedText1.value = message;
       E.translatedText2.value = two ? message : "";
+      bus.emit(EventTypes.TRANSLATION_CHANGED, null);
     } finally {
       if (request === lastRequest) setLoadingState(false);
     }
