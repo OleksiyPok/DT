@@ -6,15 +6,16 @@
 # DT Dual Translator
 
 Dit is een compacte applicatie op één pagina die tekst tegelijk in twee talen vertaalt.  
-Typ, plak of dicteer de tekst één keer en lees, kopieer of beluister beide vertalingen naast elkaar.
+Typ, plak of dicteer de tekst één keer en lees, kopieer of beluister de vertalingen.
 
 <img src="img/app.png" alt="Uiterlijk van de applicatie" width="360">
 
 ## Functies
 
-- Vertaalt tegelijk naar twee talen; met automatisch vertalen verschijnen de vertalingen terwijl je typt.
-- Tot zes configuraties: snelle tabs op het hoofdscherm, elk met zijn drie talen en eigen zichtbare knoppen.
+- Vertaalt tegelijk naar twee talen.
+- Tot zes configuraties: snelle tabs op het hoofdscherm, elk met zijn eigen talen en eigen zichtbare knoppen.
 - Spraakinvoer en voorlezen van de brontekst en beide vertalingen, plus knoppen voor kopiëren, plakken en wissen.
+- Een vertaling kun je delen als link.
 - Gebruikt de gratis dienst MyMemory, zonder account (er geldt een daglimiet).
 - Werkt op telefoons en computers, in 13 interfacetalen, met 10 kleurthema’s in vier modi (normaal, avond, nacht, contrast).
 

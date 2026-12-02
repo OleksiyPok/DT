@@ -6,15 +6,16 @@
 # DT Dual Translator
 
 Toto je kompaktní jednostránková aplikace, která překládá text do dvou jazyků najednou.  
-Text jednou napište, vložte nebo nadiktujte a oba překlady si přečtěte vedle sebe, zkopírujte nebo poslechněte.
+Text jednou napište, vložte nebo nadiktujte a překlady si přečtěte, zkopírujte nebo poslechněte.
 
 <img src="img/app.png" alt="Vzhled aplikace" width="360">
 
 ## Funkce
 
-- Překládá do dvou jazyků současně; se zapnutým automatickým překladem se překlady objeví už při psaní.
-- Až šest konfigurací: rychlé karty na hlavní obrazovce, každá si pamatuje své tři jazyky a vlastní sadu viditelných tlačítek.
+- Překládá do dvou jazyků současně.
+- Až šest konfigurací: rychlé karty na hlavní obrazovce, každá si pamatuje své vlastní jazyky a vlastní sadu viditelných tlačítek.
 - Hlasový vstup a předčítání zdrojového textu i obou překladů a také tlačítka pro kopírování, vkládání a vymazání.
+- Překlad lze sdílet jako odkaz.
 - Používá bezplatnou službu MyMemory, bez účtu (platí denní limit).
 - Funguje na telefonech i počítačích, ve 13 jazycích rozhraní, s 10 barevnými motivy ve čtyřech režimech (normální, večerní, noční, kontrastní).
 

@@ -6,15 +6,16 @@
 # DT Dual Translator
 
 This is a compact, one-page application that translates text into two languages at once.  
-Type, paste or dictate the text once and read, copy or listen to both translations side by side.
+Type, paste or dictate the text once and read, copy or listen to the translations.
 
 <img src="img/app.png" alt="Appearance of the application" width="360">
 
 ## Features
 
-- Translates into two languages at once; with auto-translate on, the translations appear while you type.
-- Up to six configurations: quick tabs on the main screen, each remembering its three languages and its own set of visible buttons.
+- Translates into two languages at once.
+- Up to six configurations: quick tabs on the main screen, each remembering its own languages and its own set of visible buttons.
 - Voice input and reading aloud for the source text and both translations, plus copy, paste and clear buttons.
+- Share a translation as a link.
 - Uses the free MyMemory service, no account needed (a daily limit applies).
 - Works on phones and computers, in 13 interface languages, with 10 colour themes in four modes (normal, evening, night, contrast).
 

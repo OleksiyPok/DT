@@ -6,15 +6,16 @@
 # DT Dual Translator
 
 Il s'agit d'une application compacte d'une seule page qui traduit un texte dans deux langues à la fois.  
-Saisissez, collez ou dictez le texte une seule fois, puis lisez, copiez ou écoutez les deux traductions côte à côte.
+Saisissez, collez ou dictez le texte une seule fois, puis lisez, copiez ou écoutez les traductions.
 
 <img src="img/app.png" alt="Aperçu de l'application" width="360">
 
 ## Fonctionnalités
 
-- Traduit dans deux langues à la fois ; avec la traduction automatique, les traductions apparaissent pendant la saisie.
-- Jusqu’à six configurations : onglets rapides sur l’écran principal, chacun retenant ses trois langues et ses propres boutons visibles.
+- Traduit dans deux langues à la fois.
+- Jusqu’à six configurations : onglets rapides sur l’écran principal, chacun retenant ses propres langues et ses propres boutons visibles.
 - Saisie vocale et lecture à voix haute du texte source et des deux traductions, plus des boutons copier, coller et effacer.
+- Une traduction peut être partagée par lien.
 - Utilise le service gratuit MyMemory, sans compte (une limite quotidienne s’applique).
 - Fonctionne sur téléphone et ordinateur, en 13 langues d’interface, avec 10 thèmes de couleurs en quatre modes (normal, soir, nuit, contraste).
 

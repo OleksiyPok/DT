@@ -6,15 +6,16 @@
 # DT Dual Translator
 
 Bu, metni aynı anda iki dile çeviren, tek sayfalık kompakt bir uygulamadır.  
-Metni bir kez yazın, yapıştırın veya sesle girin; iki çeviriyi yan yana okuyun, kopyalayın veya dinleyin.
+Metni bir kez yazın, yapıştırın veya sesle girin; çevirileri okuyun, kopyalayın veya dinleyin.
 
 <img src="img/app.png" alt="Uygulamanın görünümü" width="360">
 
 ## Özellikler
 
-- Aynı anda iki dile çeviri yapar; otomatik çeviri açıkken çeviriler siz yazarken görünür.
-- Altı yapılandırmaya kadar: ana ekranda hızlı sekmeler; her biri kendi üç dilini ve görünür düğmeler kümesini hatırlar.
+- Aynı anda iki dile çeviri yapar.
+- Altı yapılandırmaya kadar: ana ekranda hızlı sekmeler; her biri kendi dillerini ve görünür düğmeler kümesini hatırlar.
 - Kaynak metin ve iki çeviri için sesli giriş ve sesli okuma; ayrıca kopyala, yapıştır ve temizle düğmeleri.
+- Bir çeviri bağlantı olarak paylaşılabilir.
 - Ücretsiz MyMemory hizmetini kullanır, hesap gerekmez (günlük bir sınır vardır).
 - Telefonlarda ve bilgisayarlarda çalışır, 13 arayüz dilini, dört modda (normal, akşam, gece, kontrast) 10 renk temasını destekler.
 
