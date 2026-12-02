@@ -9,7 +9,7 @@ const MAX_TEXT = 5000;
 const ONE_LINE = 80; // short one-line texts are shared as "word → translation, translation"
 const TOAST_MS = 2600;
 
-// The text of the message: "huis → house, будинок"
+// The text of the translation: used only when a link cannot be built
 export function buildText(snap) {
   const results = snap.results.filter((r) => r);
   const all = [snap.source, ...results];
@@ -18,9 +18,10 @@ export function buildText(snap) {
   return [snap.source, ...results.map((r) => `→ ${r}`)].join("\n");
 }
 
-// The whole message: the address is first, then the text
+// The whole message: only the address. The text of the translation is sent only when there is no
+// address (the link would be too long), so that something is shared anyway
 export function buildMessage(text, link) {
-  return link ? `${link}\n${text}` : text;
+  return link || text;
 }
 
 // The link with the translation in its fragment; null if it cannot be built
@@ -34,6 +35,9 @@ export function buildLink(snap, baseHref) {
   p.set("q", snap.sourceRaw ?? snap.source);
   p.set("r1", snap.results[0] || "");
   if (snap.targets[1]) p.set("r2", snap.results[1] || "");
+  // End marker: whatever a messenger, an address bar or a paste appends after the link ("." or the
+  // message text) lands in this value and is ignored, so it can never get into the translation
+  p.set("e", "1");
   const link = `${baseHref.split("#")[0]}#${p.toString().replace(/\+/g, "%20")}`; // %20, not "+": a plain space code survives every messenger
   return link.length <= MAX_LINK ? link : null;
 }
@@ -48,6 +52,8 @@ export function parseHash(hash) {
     return null;
   }
   if (p.get("v") !== VERSION) return null;
+  // No end marker: the link was cut off, so the texts may be incomplete
+  if (!(p.get("e") || "").startsWith("1")) return null;
   const s = p.get("s");
   const t1 = p.get("t1");
   const t2 = p.get("t2");
@@ -109,10 +115,10 @@ export function createShare({ bus, ui, store }) {
     message = buildMessage(text, link);
     byId("sharePreview").textContent = message;
     // Telegram needs the "url" part; without a link the text goes there
-    byId("shareTelegram").href = `https://t.me/share/url?url=${enc(link || text)}${link ? `&text=${enc(text)}` : ""}`;
+    byId("shareTelegram").href = `https://t.me/share/url?url=${enc(message)}`;
     byId("shareWhatsapp").href = `https://wa.me/?text=${enc(message)}`;
     byId("shareViber").href = `viber://forward?text=${enc(message)}`;
-    byId("shareEmail").href = `mailto:?subject=${enc(text.split("\n")[0].slice(0, 100))}&body=${enc(message)}`;
+    byId("shareEmail").href = `mailto:?subject=${enc(ui.getTexts().shareLabel)}&body=${enc(message)}`;
     updateTexts(ui.getTexts());
     dialog.classList.remove("hidden");
     byId("shareTelegram").focus({ preventScroll: true });
